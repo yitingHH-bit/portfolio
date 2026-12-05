@@ -44,6 +44,11 @@
 	document.body.classList.add("slides");
 	document.querySelectorAll("[data-reveal]").forEach(el => el.classList.add("in"));
 	document.querySelectorAll("img[loading=lazy]").forEach(img => img.loading = "eager");
+	// on screen: fit each slide to the window width; when printing: exact 1920×1080
+	const fit = () => document.body.style.setProperty("--slide-zoom", Math.min(1.2, (innerWidth - 20) / 1600));
+	fit(); addEventListener("resize", fit);
+	addEventListener("beforeprint", () => document.body.style.setProperty("--slide-zoom", 1.2));
+	addEventListener("afterprint", fit);
 	// flag any slide whose content does not fit (magenta outline, screen only)
 	addEventListener("load", () => document.querySelectorAll(".slide > .wrap").forEach(w => {
 		if (w.scrollHeight > w.parentElement.clientHeight - 60) w.parentElement.classList.add("over");
