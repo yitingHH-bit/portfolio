@@ -1,624 +1,419 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Jiancai Hou – Robotics & Embedded Systems Portfolio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    :root {
-      --bg: #020617;
-      --bg2: #0b1120;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --card: #020617;
-      --border: #1f2937;
-      --radius-xl: 20px;
-      --shadow-soft: 0 18px 60px rgba(15, 23, 42, 0.9);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .page {
-      min-height: 100vh;
-      padding: 32px 16px 64px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .container { width: 100%; max-width: 1080px; }
-
-    header { margin-bottom: 32px; }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .badge {
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      color: var(--muted);
-    }
-
-    .title {
-      font-size: clamp(28px, 4vw, 36px);
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      margin: 0 0 10px;
-    }
-
-    .subtitle {
-      font-size: 15px;
-      color: var(--muted);
-      max-width: 760px;
-      line-height: 1.6;
-    }
-
-    .subtitle strong { color: var(--text); font-weight: 600; }
-
-    .links-row {
-      margin-top: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.5);
-      background: rgba(15, 23, 42, 0.9);
-      color: var(--text);
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.18s ease-out;
-    }
-
-    .btn span.icon { font-size: 16px; }
-
-    .btn.primary {
-      border-color: var(--accent);
-      background: radial-gradient(circle at top left, var(--accent-soft), #020617);
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.8);
-    }
-
-    main {
-      display: grid;
-      grid-template-columns: minmax(0, 2.2fr);
-      gap: 24px;
-    }
-
-    .section-title {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--muted);
-      margin: 28px 0 10px;
-    }
-
-    .card {
-      background: linear-gradient(145deg, #020617, #020617, #020617);
-      border-radius: var(--radius-xl);
-      border: 1px solid rgba(31, 41, 55, 0.9);
-      box-shadow: var(--shadow-soft);
-      padding: 18px 18px 20px;
-      margin-bottom: 24px;
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .card-title {
-      font-size: 18px;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .card-tagline { font-size: 13px; color: var(--muted); }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .pill {
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      color: var(--muted);
-      border: 1px solid rgba(55, 65, 81, 0.8);
-      white-space: nowrap;
-    }
-
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      margin-top: 12px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-    }
-
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: 0;
-    }
-
-    .card-body {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 12px;
-      line-height: 1.7;
-    }
-
-    .card-body ul { padding-left: 20px; margin: 8px 0 0; }
-    .card-body li + li { margin-top: 4px; }
-
-    .small-card {
-      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.06), #020617);
-      border-radius: 18px;
-      border: 1px solid rgba(31, 41, 55, 0.9);
-      padding: 14px 14px 16px;
-    }
-
-    .small-card h3 { font-size: 15px; margin: 0 0 4px; font-weight: 600; }
-    .small-card p { font-size: 13px; margin: 0; color: var(--muted); line-height: 1.6; }
-    .small-card p + p { margin-top: 10px; }
-
-    .small-card .meta {
-      margin-top: 6px;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: rgba(148, 163, 184, 0.9);
-    }
-
-    footer {
-      margin-top: 32px;
-      font-size: 12px;
-      color: var(--muted);
-      border-top: 1px solid rgba(31, 41, 55, 0.9);
-      padding-top: 16px;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    @media (min-width: 960px) {
-      .page { padding-top: 40px; }
-      main { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.2fr); }
-    }
-
-    @media (max-width: 640px) {
-      header { margin-bottom: 24px; }
-      .card { padding: 16px 14px 18px; border-radius: 16px; }
-      .video-wrapper { border-radius: 14px; }
-    }
-  </style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Jiancai Hou — Game Design &amp; Development Portfolio</title>
+	<meta name="description" content="Jiancai Hou: solo game developer. Main project: Nomenveil: Where Truth Rots (Steam). Also Second Skin, and reinforcement learning for robots and game enemies. Portfolio for Aalto Game Design and Development.">
+	<link rel="stylesheet" href="styles.css">
+	<link rel="icon" href="data:,">
 </head>
-
 <body>
-  <div class="page">
-    <div class="container">
-      <header>
-        <div class="badge-row">
-          <span class="badge">Robotics & Embedded Systems</span>
-          <span class="badge">C++ / Qt · ROS2 · RL</span>
-          <span class="badge">Kuopio · Finland</span>
-        </div>
+<div class="bg"></div>
 
-        <h1 class="title">Jiancai Hou — Project Portfolio</h1>
+<header class="header">
+	<nav class="wrap">
+		<a href="#top" class="logo">Jiancai <b>Hou</b></a>
+		<div class="nav-links" id="nav-links">
+			<a href="#nomenveil">Nomenveil</a>
+			<a href="#second-skin">Second Skin</a>
+			<a href="#ml">Machine Learning</a>
+			<a href="#other">Other Projects</a>
+			<a href="#credits">Credits &amp; AI use</a>
+			<a href="#contact">Contact</a>
+		</div>
+		<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+	</nav>
+</header>
 
-        <p class="subtitle">
-          Before coming to Finland, I worked in Xi’an as a <strong>C++/Qt engineer</strong> on large-scale real-time systems
-          (intelligent security, satellite signal applications, radar–vehicle traffic monitoring).
-          In Finland, I shifted toward <strong>robotics & embedded systems</strong>: care robots, hospital digital twins,
-          IoT sensors, and reinforcement learning for quadruped and small walking robots.
-        </p>
+<main id="top">
 
-        <div class="links-row">
-          <a class="btn primary" href="https://github.com/yitingHH-bit" target="_blank" rel="noreferrer">
-            <span class="icon">🐙</span>
-            <span>GitHub Profile</span>
-          </a>
-          <a class="btn" href="https://www.linkedin.com/in/jiancai-h-0b8bbb258" target="_blank" rel="noreferrer">
-            <span class="icon">💼</span>
-            <span>LinkedIn</span>
-          </a>
-          <!--
-          <a class="btn" href="CV_JiancaiHou.pdf" target="_blank" rel="noreferrer">
-            <span class="icon">📄</span>
-            <span>Download CV</span>
-          </a>
-          -->
-        </div>
-      </header>
+	<!-- SLIDE · HERO: the main game -->
+	<section class="slide hero-game" data-slide="Cover">
+		<img class="hero-bg" src="assets/nomenveil/key_art_clean.jpg" alt="">
+		<div class="wrap hero-game-inner" data-reveal>
+			<span class="status"><span class="dot"></span>MAIN PROJECT · STEAM PAGE LIVE</span>
+			<h1 class="sr-only">Nomenveil: Where Truth Rots</h1>
+			<img class="hero-logo" src="assets/nomenveil/logo.webp" alt="Nomenveil: Where Truth Rots">
+			<p class="hero-sub">A third-person horror game told through places, objects and fragments. Designed, written, built and programmed by <b>Jiancai Hou</b>.</p>
+			<div class="btn-row">
+				<a class="btn primary" href="#nomenveil">See the game ↓</a>
+				<a class="btn" href="https://store.steampowered.com/app/5768560/" target="_blank" rel="noopener">Steam page ↗</a>
+			</div>
+		</div>
+	</section>
 
-      <main>
-        <!-- LEFT -->
-        <section>
-          <div class="section-title">Robotics & Course Projects</div>
+	<!-- SLIDE · ABOUT -->
+	<section class="slide section" id="about" data-slide="About">
+		<div class="wrap">
+			<div class="bento">
+				<div class="panel p-name" data-reveal>
+					<div><span class="status"><span class="dot"></span>KUOPIO · FINLAND · SOLO DEVELOPER</span></div>
+					<div>
+						<h2 class="hero-name">Jiancai<br><em>Hou</em></h2>
+						<p class="hero-sub">I design and build dark, systems-driven games, from story and level design to code. Before games I spent ten years writing real-time C++ software and training robots with reinforcement learning. Now I want to bring that learning into game AI.</p>
+					</div>
+				</div>
+				<a class="panel p-art" href="#nomenveil" data-reveal>
+					<img src="assets/nomenveil/02_courtyard_path.jpg" alt="Nomenveil in-game: the player with a lamp on a forest path at night">
+					<span class="cap">NOMENVEIL · MAIN GAME</span>
+				</a>
+				<div class="panel p-stat" data-reveal><span class="big">2<small> games</small></span><span class="stat-label">Solo-developed, Unity &amp; Godot</span></div>
+				<div class="panel p-stat" data-reveal><span class="big">2.5<small>M+</small></span><span class="stat-label">Views on my game-story video essays</span></div>
+				<div class="panel p-stat" data-reveal><span class="big">ICECC<small>’26</small></span><span class="stat-label">RL paper, accepted &amp; presented</span></div>
+				<div class="panel p-stat" data-reveal><span class="big">10<small> yrs</small></span><span class="stat-label">Software engineering</span></div>
+				<div class="panel p-pillars" data-reveal>
+					<div class="pillar"><h4>01 · Main game</h4><p>Nomenveil. Unity/C#, Blender. Story, levels, systems, trailer, Steam page.</p></div>
+					<div class="pillar"><h4>02 · Prototype</h4><p>Second Skin. Godot. A shop sim built on narrative systems.</p></div>
+					<div class="pillar"><h4>03 · Machine learning</h4><p>RL for robots, and next, RL-trained enemies for my game.</p></div>
+					<div class="pillar"><h4>04 · Other projects</h4><p>Digital twin, game tooling, narrative video essays, C++ work.</p></div>
+				</div>
+			</div>
+		</div>
+	</section>
 
-          <!-- Go2 RL / paper project -->
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Unitree Go2 — Reinforcement Learning Navigation</h2>
-                <div class="card-tagline">
-                  Dual-pipeline RL (Gazebo TD3 + Isaac Lab PPO), obstacle avoidance & manuscript in preparation
-                </div>
-                <div class="pill-row">
-  <span class="pill">Accepted for oral presentation (ICECC 2026)</span>
-  <span class="pill">Springer LNEE Proceedings</span>
-  <span class="pill">EI Compendex & Scopus indexed</span>
-  <span class="pill">Unitree Go2</span>
-  <span class="pill">RL Navigation</span>
-  <span class="pill">Deployment & Edge Offloading</span>
-</div>
-              </div>
-            </div>
+	<!-- 01 · NOMENVEIL -->
+	<section class="slide section" id="nomenveil" data-slide="01 Nomenveil · Overview">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">01 · Main game</span>
+					<h2 class="section-title">Nomenveil: Where Truth Rots</h2>
+				</div>
+			</div>
+			<article class="project">
+				<div class="project-media" data-reveal>
+					<video src="assets/nomenveil/trailer.mp4" poster="assets/nomenveil/key_art.jpg" controls preload="none" playsinline></video>
+				</div>
+				<div data-reveal>
+					<span class="eyebrow">In development · Steam page live</span>
+					<div class="facts">
+						<span class="hl">Solo</span><span>Unity · C#</span><span>Blender</span><span>2026 – now</span>
+					</div>
+					<p>A third-person horror game set in a world of Gothic, Victorian and sci-fi wasteland ruins. The look is PS2-era pixel art in grey tones with red. The story is told in fragments, through places, objects and what the player finds, rather than through long text.</p>
+					<div class="role">My role: concept, story, scene and level design in Blender, gameplay programming in Unity/C#, the trailer and the Steam store page. Character design by Anatoly Arkhipov (see <a href="#credits">Credits</a>).</div>
+					<div class="btn-row">
+						<a class="btn primary" href="https://store.steampowered.com/app/5768560/" target="_blank" rel="noopener">Steam page ↗</a>
+						<a class="btn" href="#level-design">Level design ↓</a>
+					</div>
+				</div>
+			</article>
+		</div>
+	</section>
 
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/KqNnR1GZ-HE"
-                title="Reinforcement learning navigation for Unitree Go2"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-              ></iframe>
-            </div>
+	<section class="slide section tight" data-slide="01 Nomenveil · World">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">01 · Nomenveil · The world</span>
+					<h3 class="slide-title">Places carry the story</h3>
+				</div>
+			</div>
+			<div class="gallery" data-reveal>
+				<button data-full="assets/nomenveil/01_tram_station.jpg"><img loading="lazy" src="assets/nomenveil/01_tram_station.jpg" alt="Tram station"></button>
+				<button data-full="assets/nomenveil/02_courtyard_path.jpg"><img loading="lazy" src="assets/nomenveil/02_courtyard_path.jpg" alt="Courtyard path"></button>
+				<button data-full="assets/nomenveil/03_family_street_west.jpg"><img loading="lazy" src="assets/nomenveil/03_family_street_west.jpg" alt="Street at night"></button>
+				<button data-full="assets/nomenveil/04_family_street_lamp.jpg"><img loading="lazy" src="assets/nomenveil/04_family_street_lamp.jpg" alt="Street lamp"></button>
+				<button data-full="assets/nomenveil/05_bunker_chapel.jpg"><img loading="lazy" src="assets/nomenveil/05_bunker_chapel.jpg" alt="Bunker chapel"></button>
+				<button data-full="assets/nomenveil/06_opening_spider_fight.jpg"><img loading="lazy" src="assets/nomenveil/06_opening_spider_fight.jpg" alt="Opening fight"></button>
+				<button data-full="assets/nomenveil/07_opening_spider_fight_b.jpg"><img loading="lazy" src="assets/nomenveil/07_opening_spider_fight_b.jpg" alt="Opening fight, second angle"></button>
+				<button data-full="assets/nomenveil/08_tram_viaduct.jpg"><img loading="lazy" src="assets/nomenveil/08_tram_viaduct.jpg" alt="Tram viaduct"></button>
+			</div>
+		</div>
+	</section>
 
-            <div class="card-body">
-              <ul>
-                <li>Built a dual-pipeline RL framework for Go2: <strong>CNN-based TD3 in Gazebo</strong> and <strong>hierarchical PPO in Isaac Lab</strong>.</li>
-                <li>Focused on <strong>obstacle-avoiding navigation</strong> with LiDAR down-sampling, reward shaping, and curriculum design.</li>
-                <li>Evaluated deployment options: on-robot inference, Ethernet tethering, and <strong>5G edge offloading</strong>.</li>
-                <li>Preparing a research article based on these experiments.</li>
-              </ul>
-            </div>
-          </article>
+	<!-- Gameplay & level design (Original Game Design) -->
+	<section class="slide section tight" id="level-design" data-slide="01 Nomenveil · Gravity Room">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">01 · Nomenveil · Original game design</span>
+					<h3 class="slide-title">The Gravity Room</h3>
+					<p class="muted">I try to connect puzzles with storytelling and environmental design, so that players discover the story by exploring the world and interacting with it.</p>
+				</div>
+			</div>
+			<article class="project">
+				<div data-reveal>
+					<div class="placeholder">SCREENSHOT / GIF / VIDEO<br>coming after the current polish pass</div>
+					<div class="facts"><span class="hl">Narrative-driven puzzle design</span><span class="hl">Environmental storytelling</span><span class="hl">Exploration-based narrative</span><span class="hl">Combat design &amp; game AI</span></div>
+					<div class="callout-sm"><b>Where it came from.</b> I am a Dark Souls fan, and Elden Ring often uses coffins to carry the player somewhere new. I wanted to pay homage to the games I love, but make the idea carry what my game needs: story and interaction at the same time. First person makes the moment feel close and personal.</div>
+				</div>
+				<div data-reveal>
+					<div class="facts"><span>First-person special camera</span><span>Opening level of T03</span></div>
+					<ol class="beats">
+						<li>The player picks up the gravity stone. A shaft of light moves onto the wall: you can walk up here.</li>
+						<li>On the ceiling the whole house turns upside down. As the player nears a hanging coffin, the light falls on its lock.</li>
+						<li>The player opens the lock without knowing what is inside, and frees a sealed woman. A bond begins.</li>
+						<li>She pulls the player into the coffin. The scene cuts to the stone coffin beside the blood pool. The player wakes up; she is gone.</li>
+					</ol>
+					<ul class="ticks small">
+						<li><b>No text, no dialogue.</b> Every hint in the room is given by light.</li>
+						<li><b>Mystery, then expectation:</b> the player saves someone by accident and does not know what happened, so the room leaves a question to carry forward.</li>
+						<li><b>First use of the gravity stones</b> (my own virus-sample models). Later in the game they open many shortcuts.</li>
+					</ul>
+				</div>
+			</article>
+		</div>
+	</section>
 
-      
-          <!-- Excavator thesis -->
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Simulation-Based Development for a Nonlinear Excavator System</h2>
-                <div class="card-tagline">
-                  Thesis Project · simulation-first workflow for model-based and learning-based control
-                </div>
-                <div class="pill-row"> <span class="pill">
-                  <span class="pill">The thesis is expected to be published in May 2026</span>
-                  <span class="pill">Nonlinear System</span>
-                  <span class="pill">CasADi</span>
-                  <span class="pill">RL Simulator</span>
-                  <span class="pill">MPC Simulator</span>
-                </div>
-              </div>
-            </div>
+	<section class="slide section tight" id="shrine" data-slide="01 Nomenveil · Small Shrine">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">01 · Nomenveil · Original game design</span>
+					<h3 class="slide-title">The Small Shrine: the trial of the Four Witnesses</h3>
+				</div>
+			</div>
+			<article class="project">
+				<div data-reveal>
+					<div class="shots">
+					<button class="shot" data-full="assets/nomenveil/shrine_cage_hall.jpg"><img src="assets/nomenveil/shrine_cage_hall.jpg" alt="Small Shrine design render: eight cages hanging at different heights between the columns of the hall"></button>
+					<button class="shot" data-full="assets/nomenveil/shrine_steles.jpg"><img src="assets/nomenveil/shrine_steles.jpg" alt="Small Shrine design render: four steles carved with Stone, Child, Serpent and Sword"></button>
+					</div>
+					<p class="caption">Blender design renders. In-game footage coming after the polish pass.</p>
+				</div>
+				<div data-reveal>
+					<div class="facts"><span>Side view</span><span>Environmental puzzle</span><span>Night-only witness</span></div>
+					<ol class="beats">
+						<li>At night, a skeleton locked in a cage speaks: <i>“I watched the stones until I could no longer stand.”</i> He gives the player his book, <i>The Four Witnesses</i>.</li>
+						<li>The player places the book on the lectern and reads it. The hints are short verses, such as <i>“A footfall seldom troubles one chain alone.”</i> Until it is read, the steles stay cold and silent.</li>
+						<li>Four carved steles (Stone, Child, Serpent, Sword) each raise or lower several of the eight hanging cages at once. A cage can be opened only when it rests on the floor, and a freed cage stays open.</li>
+						<li>When all eight cages are open, <i>“when eight voices fall silent”</i>, the reward cage high above comes down.</li>
+					</ol>
+					<ul class="ticks small">
+						<li>The instructions come from the dead, so the rules of the puzzle are also part of the story of the place.</li>
+						<li>A painting in the hall is blank by day. At night, under the lantern, a hidden image appears.</li>
+						<li>Side view keeps every cage height and chain on screen at once, so the state of the puzzle is always readable.</li>
+					</ul>
+				</div>
+			</article>
+		</div>
+	</section>
 
-              <div class="card-body">
-              <ul>
-                <li>Built a simulation-first development workflow for a nonlinear excavator to support model-based controllers and learning-based controllers.</li>
-                <li>Formulated MPC using CasADi and nonlinear optimization; developed a motion trajectory task for evaluation.</li>
-                <li>Prepared an RL-ready control pipeline for motion and trajectory tasks at the environment level; training,experiments.</li>
-              </ul>
-            
-              <!-- Demo video https://youtu.be/xSrvbs7zsU8  https://youtu.be/UgZwxS_DpsU  -->
-              <div class="video-wrapper">
-                <iframe
-                  src="https://www.youtube.com/embed/xSrvbs7zsU8" 
-                  title=" demo-1 Pose tracking and Log lifting using Isaac Lab/Isaac Sim"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                ></iframe>
-              </div>
-                <div class="video-wrapper">
-                <iframe
-                  src="https://www.youtube.com/embed/UgZwxS_DpsU" 
-                  title="Excavator thesis demo-2 Pose tracking using CasADi "
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
-                ></iframe>
-              </div>
-            </div>
+	<!-- 02 · SECOND SKIN -->
+	<section class="slide section" id="second-skin" data-slide="02 Second Skin">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">02 · Game prototype</span>
+					<h2 class="section-title">Second Skin</h2>
+				</div>
+			</div>
+			<article class="project flip">
+				<a class="project-media" href="secondskin.html" data-reveal>
+					<img src="assets/secondskin/desk.webp" alt="Second Skin: the shop desk, with listings, incoming buyers and a remote session with the shop AI PAL-900">
+				</a>
+				<div data-reveal>
+					<span class="eyebrow">Prototype · Shelved · Clickable UI tour</span>
+					<div class="facts">
+						<span class="hl">Solo</span><span>Godot 4 · GDScript</span><span>~33k lines</span><span>Aug – Sep 2026</span>
+					</div>
+					<p>A second-hand shop sim on a dying colony world. The idea came from selling my own things on Tori.fi when I moved house, and from the strange buyers who answered. Each customer has a story. The real question of the game is what the player added to an item that made it worth more.</p>
+					<div class="role">My role: concept, narrative, systems design, all programming and UI. Shelved because a released game has a very similar premise.</div>
+					<div class="btn-row">
+						<a class="btn primary" href="secondskin.html">Open the design breakdown &amp; UI tour →</a>
+					</div>
+				</div>
+			</article>
+		</div>
+	</section>
 
-          </article>
-    <!-- Duck robot RL -->
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Open Duck Mini — RL Gait Runtime (Course Project)</h2>
-                <div class="card-tagline">
-                  Raspberry Pi Zero 2 W · 14 motors · MuJoCo training & ONNX deployment
-                </div>
-                <div class="pill-row">
-                  <span class="pill">Quadruped</span>
-                  <span class="pill">Reinforcement Learning</span>
-                  <span class="pill">ONNX Runtime</span>
-                  <span class="pill">Python</span>
-                </div>
-              </div>
-            </div>
+	<!-- 03 · MACHINE LEARNING -->
+	<section class="slide section" id="ml" data-slide="03 Machine learning">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">03 · Machine learning</span>
+					<h2 class="section-title">Training agents, from robots to enemies</h2>
+					<p class="lead">Teaching an agent with reinforcement learning means designing a world, a goal and a reward, then watching what it actually learns. That is close to game design: you shape behaviour through rules and feedback, not instructions.</p>
+				</div>
+			</div>
+			<div class="grid3">
+				<article class="rcard" data-reveal>
+					<a class="thumb" href="https://youtube.com/shorts/KqNnR1GZ-HE" target="_blank" rel="noopener" style="background-image:url('https://img.youtube.com/vi/KqNnR1GZ-HE/hqdefault.jpg')"><span class="play"><span>▶</span></span></a>
+					<div class="body">
+						<span class="eyebrow">University of Turku · 2025</span>
+						<h4>Unitree Go2: RL obstacle-avoiding navigation</h4>
+						<p>A dual-pipeline reinforcement learning architecture: a CNN-based TD3 agent in Gazebo and a hierarchical PPO agent in Isaac Lab. I worked on LiDAR down-sampling, reward shaping and curriculum design. The paper was accepted and presented at ICECC 2026 (Springer LNEE proceedings).</p>
+						<div class="bridge"><b>Game link:</b> curriculum design is level progression. Each stage teaches one skill before the next one combines it.</div>
+					</div>
+				</article>
+				<article class="rcard" data-reveal>
+					<a class="thumb" href="https://youtu.be/xSrvbs7zsU8" target="_blank" rel="noopener" style="background-image:url('https://img.youtube.com/vi/xSrvbs7zsU8/hqdefault.jpg')"><span class="play"><span>▶</span></span></a>
+					<div class="body">
+						<span class="eyebrow">Savonia UAS · Thesis · 2025–26</span>
+						<h4>Excavator control: MPC and reinforcement learning</h4>
+						<p>A simulation-first workflow for a nonlinear hydraulic excavator. A model predictive controller built with CasADi and IPOPT is compared with RL policies trained in Isaac Lab / Isaac Sim. I designed the observation and action spaces, the reward functions and the training tasks.</p>
+						<div class="links"><a href="https://youtu.be/xSrvbs7zsU8" target="_blank" rel="noopener">Video 1 ↗</a><a href="https://youtu.be/UgZwxS_DpsU" target="_blank" rel="noopener">Video 2 ↗</a></div>
+					</div>
+				</article>
+				<article class="rcard next" data-reveal>
+					<div class="thumb thumb-empty"><span>IN PROGRESS</span></div>
+					<div class="body">
+						<span class="eyebrow">Next · Bridge to games</span>
+						<h4>An enemy trained with reinforcement learning</h4>
+						<p>A small project that brings the same method into my own game: an enemy whose behaviour is learned, not hand-scripted. I design the arena, the observations and the reward, train the policy, and run it inside the game.</p>
+						<div class="bridge"><b>What will be shown:</b> the reward design, the training curve, and the enemy before and after training.</div>
+						<div class="todo">TO FILL: which enemy and which toolkit (reference examples chosen), and the result video when it is done.</div>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
 
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/HA8A6kagsS8"
-                title="Open Duck Mini runtime"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-              ></iframe>
-            </div>
-            <div class="card-body">
-              <ul>
-                <li>Open Duck robot is a replication project with 14 motors and IMU sensors and driving by PPO reinforcement learning model, I am responsible for these sensors’ calibration and processing.</li>
-                <li>Built a small open-source walking robot runtime using a <strong>Raspberry Pi Zero 2 W</strong> and 14 motors.</li>
-                <li>Separated runtime into policy execution, state estimation, and low-level motor control for easier iteration.</li>
-                <li>
-                  Open-source repo:
-                  <a class="btn" style="display:inline-flex; padding:4px 10px; font-size:12px;"
-                     href="https://github.com/yitingHH-bit/Open_Duck_Mini_Runtime/tree/main" target="_blank" rel="noreferrer">
-                    Open Duck Mini Runtime
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </article>
+	<!-- 04 · OTHER PROJECTS -->
+	<section class="slide section" id="other" data-slide="04 Other projects">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">04 · Other projects</span>
+					<h2 class="section-title">Simulation, tools and story analysis</h2>
+				</div>
+			</div>
+			<div class="grid3">
+				<article class="rcard" data-reveal>
+					<a class="thumb" href="https://youtu.be/Dc7NZb7aukk" target="_blank" rel="noopener" style="background-image:url('https://img.youtube.com/vi/Dc7NZb7aukk/hqdefault.jpg')"><span class="play"><span>▶</span></span></a>
+					<div class="body">
+						<span class="eyebrow">Savonia UAS · 2024 · Digital twin</span>
+						<h4>Hospital digital twin in Unity</h4>
+						<p>ESP8266 sensors send readings over MQTT to Azure and into a Unity3D scene. The patients and equipment in the scene are driven by data captured from real devices, not scripted values. I built the sensing, the cloud pipeline, the Unity dashboards and a small simulator for testing scenarios.</p>
+						<div class="bridge"><b>Toward VR:</b> a game scene whose state comes from the physical world is the core of mixed-reality interaction.</div>
+					</div>
+				</article>
+				<article class="rcard" data-reveal>
+					<button class="thumb" data-full="assets/research/authoring_studio.jpg" style="background-image:url('assets/research/authoring_studio.jpg')" aria-label="Enlarge Content Authoring Studio screenshot"></button>
+					<div class="body">
+						<span class="eyebrow">Game tooling · Open source (MIT)</span>
+						<h4>Content Authoring Studio</h4>
+						<p>A standalone Godot application for writing game content without touching code: objects, books, characters, regions, story chains, events and rule files. It validates IDs and exports clean JSON. I pulled it out of my own game pipeline and released it as an empty, generic workspace.</p>
+						<div class="links"><a href="https://yiting-games.itch.io/godot-content-authoring-studio" target="_blank" rel="noopener">itch.io page ↗</a></div>
+					</div>
+				</article>
+				<article class="rcard" data-reveal>
+					<a class="thumb" href="https://www.youtube.com/@XZYHJC-Studio" target="_blank" rel="noopener" style="background-image:url('assets/channel/bilibili.webp')"><span class="play"><span>▶</span></span></a>
+					<div class="body">
+						<span class="eyebrow">Independent content creator · Video essays</span>
+						<h4>Game narrative analysis</h4>
+						<p>For several years I have made long-form videos on game narrative, worldbuilding, characters and environmental storytelling, mainly in Soulslike, dark fantasy and Lovecraftian games: Blasphemous, GTFO, Darkwood, Fear &amp; Hunger and Darkest Dungeon. I am most interested in fragmented narratives and how games let players discover a story through exploration and interaction.</p>
+						<div class="bridge"><b>Into my games:</b> this shapes how I combine puzzle mechanics, environmental storytelling and narrative progression.</div>
+						<div class="numbers">
+							<div><span class="big" style="font-size:28px">~30<small>k</small></span><span class="stat-label">Bilibili followers</span></div>
+							<div><span class="big" style="font-size:28px">4.2<small>k+</small></span><span class="stat-label">YouTube subs</span></div>
+							<div><span class="big" style="font-size:28px">2.5<small>M+</small></span><span class="stat-label">Combined views</span></div>
+						</div>
+						<div class="links"><a href="https://space.bilibili.com/529613151" target="_blank" rel="noopener">Bilibili ↗</a><a href="https://www.youtube.com/@XZYHJC-Studio" target="_blank" rel="noopener">YouTube ↗</a></div>
+						
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
 
-          <!-- Internships -->
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Internships in Finland — Digital Twin, Care Robot & Go2 Research</h2>
-                <div class="card-tagline">Savonia UAS · Thinking Lifeline · University of Turku</div>
-                <div class="pill-row">
-                  <span class="pill">ESP8266 / ESP32</span>
-                  <span class="pill">Azure · Unity3D</span>
-                  <span class="pill">Intel RealSense</span>
-                  <span class="pill">RPlidar A1</span>
-                  <span class="pill">ORB-SLAM3 / RTAB-Map</span>
-                  <span class="pill">ROS2 Navigation2</span>
-                  <span class="pill">YOLOv8</span>
-                  <span class="pill">Unitree Go2</span>
-                  <span class="pill">RL Navigation</span>
-                </div>
-              </div>
-            </div>
+	<!-- WHAT I PLAY -->
+	<section class="slide section tight" id="play" data-slide="04 Other projects · What I play">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">04 · What I play</span>
+					<h3 class="slide-title">The games behind my design</h3>
+					<p class="muted">Steam play time. Nomenveil’s coffin travel and fragmented storytelling grew out of years inside these worlds.</p>
+				</div>
+			</div>
+			<div class="play-grid" data-reveal>
+				<div class="card"><h4>Soulslike &amp; dark fantasy</h4><ul class="playlist"><li><span>Elden Ring</span><b>350 h</b></li><li><span>Darkest Dungeon</span><b>140 h</b></li><li><span>Dark Souls III</span><b>133 h</b></li><li><span>Dark Souls Remastered</span><b>110 h</b></li><li><span>Blasphemous</span><b>97 h</b></li><li><span>Dark Devotion</span><b>58 h</b></li></ul></div>
+				<div class="card"><h4>Horror &amp; survival</h4><ul class="playlist"><li><span>S.T.A.L.K.E.R.: Call of Pripyat</span><b>96 h</b></li><li><span>Alien: Isolation</span><b>49 h</b></li><li><span>S.T.A.L.K.E.R. 2</span><b>36 h</b></li><li><span>Pathologic 2</span><b>10.3 h</b></li><li><span>Little Nightmares</span><b>1.2 h</b></li></ul></div>
+				<div class="card"><h4>Story &amp; open worlds</h4><ul class="playlist"><li><span>Red Dead Redemption 2</span><b>654 h</b></li><li><span>Cyberpunk 2077</span><b>81 h</b></li><li><span>The Witcher 3</span><b>68 h</b></li><li><span>Skyrim</span><b>21 h</b></li><li><span>BioShock Infinite</span><b>16.4 h</b></li><li><span>Disco Elysium</span><b>8.9 h</b></li><li><span>Batman: Arkham Knight</span><b>3.3 h</b></li></ul></div>
+				<div class="card"><h4>Puzzle &amp; mystery</h4><ul class="playlist"><li><span>Rusty Lake Hotel</span><b>17.4 h</b></li><li><span>Rusty Lake: Roots</span><b>15 h</b></li><li><span>Samsara Room</span><b>9.4 h</b></li></ul></div>
+			</div>
+		</div>
+	</section>
 
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/Dc7NZb7aukk"
-                title="Hospital digital twin & care robot / navigation work"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-              ></iframe>
-            </div>
+	<!-- 05 · BACKGROUND -->
+	<section class="slide section" id="background" data-slide="05 Background">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">05 · Background</span>
+					<h2 class="section-title">From real-time software to games</h2>
+				</div>
+			</div>
+			<ul class="timeline" data-reveal>
+				<li><span class="when">2026 – now</span><span class="what"><b>Independent game developer</b><span>Nomenveil (Unity, C#, Blender). Second Skin prototype (Godot).</span></span></li>
+				<li><span class="when">2023 – 2026</span><span class="what"><b>BEng, Information &amp; Communication Technology (IoT), Savonia UAS</b><span>Final grade 4.46 / 5. Thesis on MPC and RL excavator control. Plus 10 ECTS statistics and R at the University of Helsinki Open University (5 / 5).</span></span></li>
+				<li><span class="when">2024 – 2025</span><span class="what"><b>Robotics and IoT internships in Finland</b><span>Hospital digital twin (Savonia), care-robot navigation with ROS 2, SLAM and YOLOv8 (Thinking Lifeline), RL navigation for Unitree Go2 (University of Turku).</span></span></li>
+				<li><span class="when">2017 – 2022</span><span class="what"><b>C++ / Qt software engineer, Xi’an</b><span>Security video analytics (ChinaSoft International), satellite-signal applications (Rayco), traffic and radar monitoring with a graphical vehicle-simulation scene for device calibration (Hengsheng Anxin). <a href="https://www.youtube.com/watch?v=B7Z8EBj9Y_Q" target="_blank" rel="noopener" style="color:var(--accent)">Demo ↗</a></span></span></li>
+				<li><span class="when">2012 – 2016</span><span class="what"><b>Brand planning supervisor, Shanghai</b><span>Led campaign and brand teams. This is where I learned to pitch an idea and tell a story to an audience.</span></span></li>
+			</ul>
+			<div class="two" style="margin-top:28px" data-reveal>
+				<div class="card">
+					<h4>Certificates &amp; activities</h4>
+					<ul class="ticks small">
+						<li>ICECC 2026 conference presentation: RL for obstacle-avoiding navigation on the Unitree Go2</li>
+						<li>Erasmus+ Blended Short-Term Mobility, FH Joanneum (Austria), 3 ECTS</li>
+						<li>Docker Foundations · Microsoft Azure AI Essentials · Project Management Foundation</li>
+						<li>Nokia · Elisa · Microsoft Kuopio Student Network Challenge 2024</li>
+					</ul>
+				</div>
+				<div class="card">
+					<h4>Tools</h4>
+					<p class="small muted">Engines: Unity (C#), Godot 4 (GDScript)<br>3D &amp; art: Blender, Aseprite<br>AI / simulation: Isaac Lab, Isaac Sim, Gazebo, ROS 2, RL (TD3, PPO), CasADi, ONNX<br>Software: C++, Qt, Python, Docker, Linux, SQL, Azure</p>
+				</div>
+			</div>
+		</div>
+	</section>
 
-            <div class="card-body">
-              <ul>
-                <li><strong>Embedded/IoT Engineer Intern @ Savonia UAS (Jan–May 2024)</strong> — contributed to a hospital digital twin project by developing a small simulator and integrating ESP8266/ESP32 sensors, Azure cloud services, and Unity3D visualization for patient flow and equipment status.</li>
-                <li><strong>Embedded Software Engineer Intern @ Thinking Lifeline (May–Sep 2024)</strong> — developed a care robot (iRobot-based) with RealSense + RPlidar; integrated ORB-SLAM3/RTAB-Map with ROS2 Navigation2; implemented YOLOv8-based human distance detection and experimented with sound-based navigation.</li>
-                <li><strong>Robotics Developer Intern @ University of Turku (May–Aug 2025)</strong> — trained a dual RL navigation pipeline for Unitree Go2, focusing on perception-driven obstacle-avoiding navigation; manuscript in preparation.</li>
-              </ul>
-            </div>
-          </article>
+	<!-- 06 · CREDITS -->
+	<section class="slide section" id="credits" data-slide="06 Credits & AI use">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">06 · Credits &amp; AI use</span>
+					<h2 class="section-title">Who made what</h2>
+					<p class="lead">The game design, story, level design and game programming shown here are my own. Below are the art, music and tools made by others or generated with AI.</p>
+				</div>
+			</div>
+			<div class="credits" data-reveal>
+				<div class="card">
+					<h4>Nomenveil</h4>
+					<p><b>Scenes and levels:</b> designed by me, from my own ideas.</p>
+					<p><b>Character design:</b> Anatoly Arkhipov.</p>
+					<p><b>Music:</b> CC0 (public domain) tracks.</p>
+				</div>
+				<div class="card">
+					<h4>Second Skin</h4>
+					<p><b>Characters, items, backgrounds:</b> generated with Midjourney, then edited by hand in Aseprite by me.</p>
+					<p><b>Containment creatures:</b> “Creature Pack” by <a href="https://genaticstudio.itch.io/" target="_blank" rel="noopener">Genaticstudio</a> (itch.io, purchased).</p>
+					<p><b>Music:</b> TinyRPGMusic by Luis Zuno (@ansimuz).</p>
+				</div>
+				<div class="card">
+					<h4>This website</h4>
+					<p><b>Code and English text:</b> written with the help of an AI assistant, then checked and edited by me.</p>
+					<p><b>Content:</b> the projects, design decisions and facts are mine. In-game screenshots are captured from the actual builds.</p>
+				</div>
+			</div>
+		</div>
+	</section>
 
-          <!-- IoT room monitoring -->
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">IoT Room Air Temperature & Humidity Monitor</h2>
-                <div class="card-tagline">ESP8266 sensors · Cloud DB · Docker · React dashboard</div>
-                <div class="pill-row">
-                  <span class="pill">IoT</span>
-                  <span class="pill">ESP8266</span>
-                  <span class="pill">Docker</span>
-                  <span class="pill">React</span>
-                </div>
-              </div>
-            </div>
+	<!-- CONTACT -->
+	<section class="slide section contact" id="contact" data-slide="Contact">
+		<div class="wrap" data-reveal>
+			<span class="eyebrow">Contact</span>
+			<h2>Let’s talk about <em>games.</em></h2>
+			<div class="btn-row">
+				<a class="btn primary" href="mailto:kaolalaotongxue@gmail.com">Email</a>
+				<a class="btn" href="https://www.linkedin.com/in/jiancai-h-0b8bbb258" target="_blank" rel="noopener">LinkedIn ↗</a>
+				<a class="btn" href="https://github.com/yitingHH-bit" target="_blank" rel="noopener">GitHub ↗</a>
+				<a class="btn" href="https://store.steampowered.com/app/5768560/" target="_blank" rel="noopener">Steam ↗</a>
+			</div>
+		</div>
+	</section>
+</main>
 
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/zslK1JheXxE"
-                title="IoT-based room temperature & humidity monitoring system"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-              ></iframe>
-            </div>
+<footer class="footer">
+	<div class="wrap"><span>© 2026 Jiancai Hou</span><span>Kuopio, Finland</span></div>
+</footer>
 
-            <div class="card-body">
-              <ul>
-                <li>Designed an end-to-end IoT system with <strong>ESP8266 + environmental sensors</strong> sending data to a cloud database.</li>
-                <li>Containerised backend services with <strong>Docker</strong> and visualised data in a <strong>React-based dashboard</strong>.</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- GPS/LiDAR/Odometry fusion -->
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Custom Mobile Robot with GPS, LiDAR & Odometry Fusion</h2>
-                <div class="card-tagline">Course project — sensor fusion for outdoor navigation</div>
-                <div class="pill-row">
-                  <span class="pill">GPS</span>
-                  <span class="pill">LiDAR</span>
-                  <span class="pill">Odometry</span>
-                  <span class="pill">Sensor Fusion</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/yrW31CblupQ"
-                title="Custom robot project with GPS, LiDAR and odometry"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-              ></iframe>
-            </div>
-
-            <div class="card-body">
-              <ul>
-                <li>Built a practical robot project integrating <strong>odometry data, and GPS</strong>data for outdoor navigation.</li>
-                <li>Implemented data fusion and tested localisation during outdoor motion experiments.</li>
-              </ul>
-            </div>
-          </article>
-        </section>
-
-        <!-- RIGHT -->
-        <section>
-          <div class="section-title">Experience</div>
-
-          <div class="small-card">
-            <h3>C++ / Qt Engineer — Xi’an, China</h3>
-            <div class="meta">2017 – 2022 · Intelligent Security · Satellite Signals · Radar & Traffic</div>
-
-            <p><strong>ChinaSoft International (Mar 2017 – Sep 2019)</strong> — Large-scale C++/Qt desktop application for intelligent security monitoring (face & vehicle analysis). Focus: vehicle analytics module, API/data integration, protocol analysis, and feature migration from legacy web to Qt client. Practiced structured engineering workflows: code reviews, task tracking, and cross-team delivery.</p>
-
-            <p><strong>Rayco Electronic Information Technology (Sep 2019 – Oct 2020)</strong> — Windows C++ applications for transmitting/receiving satellite signals generated by FPGA-based simulators; database storage and real-time visualization with high throughput requirements.</p>
-
-            <p><strong>Xi’an Hengsheng Anxin (Nov 2020 – Sep 2022)</strong> — Urban traffic monitoring system combining vehicle traffic flow data with radar data; edge deployment on NVIDIA Jetson; TCP data exchange protocol, stream processing, Qt visualization UI, and device calibration via graphical vehicle simulation scenes.</p>
-
-            <p class="meta">Demo video:</p>
-
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/B7Z8EBj9Y_Q"
-                title="Urban traffic & radar monitoring system"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
-            </div>
-
-            <p style="margin-top:10px;">
-              <a class="btn" style="padding:6px 12px; font-size:12px;" href="https://youtu.be/B7Z8EBj9Y_Q" target="_blank" rel="noreferrer">
-                ▶ Open on YouTube
-              </a>
-            </p>
-          </div>
-
-          <div class="small-card" style="margin-top:18px;">
-            <h3>Robotics & Embedded Internships — Finland</h3>
-            <div class="meta">2024 – 2025 · Savonia UAS · Thinking Lifeline · University of Turku</div>
-            <p>
-              Moved into robotics and embedded systems through three internships covering <strong>hospital digital twins</strong>,
-              <strong>care-robot navigation</strong>, and <strong>quadruped research</strong>. Work included ESP32/ESP8266 sensing,
-              Azure & Unity3D visualization, RealSense/RPlidar-based SLAM + ROS2 Navigation2, YOLOv8 perception, and RL navigation for Unitree Go2.
-            </p>
-          </div>
-
-          <div class="section-title">Certifications</div>
-          <div class="small-card">
-            <h3>Professional Certificates</h3>
-            <div class="meta">Cloud · DevOps · Project Management</div>
-
-            <div style="margin-top:10px; display:grid; gap:10px;">
-              <figure style="margin:0;">
-                <img
-                  src="img/Docker.jpg"
-                  alt="Docker Foundations Professional Certificate"
-                  style="width:100%; border-radius:12px; border:1px solid rgba(148,163,184,0.6);"
-                />
-                <figcaption style="font-size:11px; margin-top:4px; color:var(--muted);">
-                  Docker Foundations Professional Certificate (LinkedIn Learning & Docker)
-                </figcaption>
-              </figure>
-
-              <figure style="margin:0;">
-                <img
-                  src="img/AI_Azure.jpg"
-                  alt="Microsoft Azure AI Essentials Professional Certificate"
-                  style="width:100%; border-radius:12px; border:1px solid rgba(148,163,184,0.6);"
-                />
-                <figcaption style="font-size:11px; margin-top:4px; color:var(--muted);">
-                  Microsoft Azure AI Essentials Professional Certificate (Microsoft & LinkedIn)
-                </figcaption>
-              </figure>
-
-              <figure style="margin:0;">
-                <img
-                  src="img/ProjectMgmt.jpg"
-                  alt="Foundation Certificate in Project Management"
-                  style="width:100%; border-radius:12px; border:1px solid rgba(148,163,184,0.6);"
-                />
-                <figcaption style="font-size:11px; margin-top:4px; color:var(--muted);">
-                  Foundation Certificate in Project Management (PRY · Finland)
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <div class="section-title">Activities</div>
-          <div class="small-card">
-            <h3>Nokia · Elisa · Microsoft Kuopio Student Network Challenge 2024</h3>
-            <div class="meta">Savonia University of Applied Sciences</div>
-            <p>
-              Participated in the Kuopio Student Network Challenge 2024 organised by Nokia, Elisa and Microsoft,
-              gaining experience in industry-oriented teamwork and presenting technical ideas.
-            </p>
-
-            <figure style="margin:10px 0 0;">
-              <img
-                src="img/Nokia_event.jpg"
-                alt="Nokia · Elisa · Microsoft Kuopio Student Network Challenge 2024"
-                style="width:100%; border-radius:12px; border:1px solid rgba(148,163,184,0.6);"
-              />
-              <figcaption style="font-size:11px; margin-top:4px; color:var(--muted);">
-                Nokia · Elisa · Microsoft Kuopio Student Network Challenge 2024 at Savonia UAS
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-      </main>
-
-      <footer>
-        <div>© <span id="year"></span> Jiancai Hou · Robotics & Embedded Systems</div>
-        <div>Hosted on GitHub Pages · Single static HTML file.</div>
-      </footer>
-    </div>
-  </div>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer"><img alt=""></div>
+<script src="main.js"></script>
 </body>
 </html>

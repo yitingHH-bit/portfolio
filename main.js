@@ -1,0 +1,51 @@
+(() => {
+	// mobile menu
+	const burger = document.getElementById("burger");
+	const links = document.getElementById("nav-links");
+	if (burger && links) {
+		burger.addEventListener("click", () => {
+			const open = links.classList.toggle("open");
+			burger.setAttribute("aria-expanded", String(open));
+		});
+		links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
+	}
+
+	// reveal on scroll
+	const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const reveals = document.querySelectorAll("[data-reveal]");
+	if (reduce || !("IntersectionObserver" in window)) {
+		reveals.forEach(el => el.classList.add("in"));
+	} else {
+		const io = new IntersectionObserver(entries => {
+			entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+		}, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+		reveals.forEach(el => io.observe(el));
+	}
+
+	// lightbox for galleries and zoomable screenshots
+	const box = document.getElementById("lightbox");
+	if (box) {
+		const img = box.querySelector("img");
+		document.addEventListener("click", e => {
+			const t = e.target.closest("[data-full]");
+			if (!t) return;
+			img.src = t.getAttribute("data-full");
+			img.alt = (t.querySelector("img") || {}).alt || "";
+			box.classList.add("open");
+		});
+		box.addEventListener("click", () => box.classList.remove("open"));
+		document.addEventListener("keydown", e => { if (e.key === "Escape") box.classList.remove("open"); });
+	}
+})();
+
+// Slide mode for PPT: open index.html?slides, then print to PDF (1920×1080 pages) or screenshot each slide.
+(() => {
+	if (!new URLSearchParams(location.search).has("slides")) return;
+	document.body.classList.add("slides");
+	document.querySelectorAll("[data-reveal]").forEach(el => el.classList.add("in"));
+	document.querySelectorAll("img[loading=lazy]").forEach(img => img.loading = "eager");
+	// flag any slide whose content does not fit (magenta outline, screen only)
+	addEventListener("load", () => document.querySelectorAll(".slide > .wrap").forEach(w => {
+		if (w.scrollHeight > w.parentElement.clientHeight - 60) w.parentElement.classList.add("over");
+	}));
+})();
