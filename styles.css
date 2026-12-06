@@ -507,3 +507,62 @@ ol.steps li { counter-increment: st; position: relative; padding: 0 0 9px 34px; 
 ol.steps li::before { content: counter(st); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--teal); color: var(--teal); font: 700 12px/21px var(--mono); text-align: center; }
 .tag-inline { display: inline-block; margin: 6px 0 10px; font: 700 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 3px 9px; border-radius: 4px; }
 @media (max-width: 980px) { .board.mocap { grid-template-rows: none; } }
+
+/* ---------- Bigger type in the one-screen layout (user 12-06: text was too small) ---------- */
+:is(body.slides, body.fit) .eyebrow { font-size: 14px; }
+:is(body.slides, body.fit) .status { font-size: 13.5px; }
+:is(body.slides, body.fit) .small { font-size: 16px; }
+:is(body.slides, body.fit) .role { font-size: 17px; }
+:is(body.slides, body.fit) .lead, :is(body.slides, body.fit) .hero-sub { font-size: 21px; }
+:is(body.slides, body.fit) ul.ticks li { font-size: 18px; }
+:is(body.slides, body.fit) .rcard p { font-size: 17.5px; }
+:is(body.slides, body.fit) .rcard h4, :is(body.slides, body.fit) .card h4 { font-size: 27px; }
+:is(body.slides, body.fit) .card p, :is(body.slides, body.fit) .credits .card p { font-size: 17px; }
+:is(body.slides, body.fit) .bridge { font-size: 16.5px; }
+:is(body.slides, body.fit) .timeline .when { font-size: 14.5px; }
+:is(body.slides, body.fit) .timeline .what span { font-size: 17px; }
+:is(body.slides, body.fit) .tour-note dt { font-size: 12.5px; }
+:is(body.slides, body.fit) .tour-note dd { font-size: 18px; }
+:is(body.slides, body.fit) ul.playlist li { font-size: 17px; }
+:is(body.slides, body.fit) ul.playlist li b { font-size: 14.5px; }
+:is(body.slides, body.fit) .facts span { font-size: 13.5px; }
+:is(body.slides, body.fit) .caption { font-size: 12.5px; }
+:is(body.slides, body.fit) .stat-label { font-size: 14.5px; }
+:is(body.slides, body.fit) .tile-body b { font-size: 27px; }
+:is(body.slides, body.fit) .tile-body span:not(.eyebrow) { font-size: 17.5px; }
+:is(body.slides, body.fit) ol.beats li { font-size: 18.5px; }
+:is(body.slides, body.fit) .callout-sm { font-size: 17.5px; }
+:is(body.slides, body.fit) .pnl { font-size: 20px; }
+:is(body.slides, body.fit) .pnl ul.ticks li { font-size: 19px; }
+:is(body.slides, body.fit) .pnl .tag { font-size: 14px; }
+:is(body.slides, body.fit) .flow .node b { font-size: 24px; }
+:is(body.slides, body.fit) .flow .node span { font-size: 17px; }
+:is(body.slides, body.fit) .flow .node em, :is(body.slides, body.fit) .pnl.pic figcaption em { font-size: 14px; }
+:is(body.slides, body.fit) .flow .node small { font-size: 14px; }
+:is(body.slides, body.fit) ul.rule-list li { font-size: 18.5px; }
+:is(body.slides, body.fit) ol.steps li { font-size: 18px; }
+:is(body.slides, body.fit) ol.steles-story li { font-size: 18.5px; }
+:is(body.slides, body.fit) .pnl.pic figcaption { font-size: 17.5px; }
+:is(body.slides, body.fit) .pnl.pic figcaption b { font-size: 24px; }
+:is(body.slides, body.fit) .legend { font-size: 16.5px; }
+:is(body.slides, body.fit) .mv { font-size: 14px; }
+:is(body.slides, body.fit) .shot-fig figcaption { font-size: 17px; }
+:is(body.slides, body.fit) #ml .rcard .thumb { aspect-ratio: 3 / 1; }
+:is(body.slides, body.fit) #other .rcard .thumb { aspect-ratio: 7 / 2; }
+:is(body.slides, body.fit) #other .rcard .body, :is(body.slides, body.fit) #ml .rcard .body { padding: 14px 16px; }
+:is(body.slides, body.fit) .timeline li { padding-top: 6px; padding-bottom: 6px; }
+:is(body.slides, body.fit) #background .two { margin-top: 14px !important; }
+:is(body.slides, body.fit) #background .timeline li { grid-template-columns: 150px 1fr; }
+:is(body.slides, body.fit) #background .card ul.ticks li { font-size: 16.5px; margin-bottom: 4px; }
+:is(body.slides, body.fit) #other .numbers { margin: 10px 0; }
+:is(body.slides, body.fit) #other .rcard .thumb { aspect-ratio: 4 / 1; }
+:is(body.slides, body.fit) #other h2.section-title { font-size: 48px; }
+:is(body.slides, body.fit) #other .rcard p { font-size: 16.5px; } :is(body.slides, body.fit) #other .section-head { margin-bottom: 14px; }
+/* Second Skin cover: title left, intro video right */
+.ss-cover { display: grid; grid-template-columns: 0.78fr 1.7fr; gap: 30px; align-items: center; }
+.ss-cover .ss-hero { padding: 0; }
+.ss-cover .ss-hero h1 { font-size: clamp(56px, 7vw, 104px); }
+.intro-vid { margin: 0; }
+.intro-vid video { aspect-ratio: 16 / 9; height: auto !important; flex: none !important; }
+@media (max-width: 980px) { .ss-cover { grid-template-columns: 1fr; } }
+:is(body.slides, body.fit) .ss-cover .ss-hero h1 { font-size: 88px; } :is(body.slides, body.fit) .ss-cover .lead { font-size: 19px; }
