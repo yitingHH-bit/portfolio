@@ -138,7 +138,7 @@ document.querySelectorAll(".chan").forEach(chan => {
 		secondskin: { _: [SS, "Lead developer · concept, systems & economy, programming, UI"] },
 		ml: { _: ["Go2 navigation · Excavator control · Open Duck Mini", "RL design & training · project lead on Open Duck Mini"] },
 		narrative: { _: ["Game narrative analysis · video essays", "Creator · research, writing, narration, editing"] },
-		other: { _: ["Hospital digital twin · Content Authoring Studio", "Project lead on the twin · design & programming of the studio"], credits: null },
+		other: { _: ["Hospital digital twin · Radar traffic UI · Content Authoring Studio", "Project lead on the twin · radar interface (C++/Qt) · design & programming of the studio"], credits: null },
 	}[page];
 	if (!TAGS) return;
 	const tags = [];
