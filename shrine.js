@@ -25,7 +25,7 @@
 	let h = `<g class="sp-floorg"><line x1="60" y1="420" x2="1160" y2="420" class="sp-floor"/></g>
 <text x="20" y="414" class="dg-lv">0</text><line x1="60" y1="320" x2="1160" y2="320" stroke="rgba(233,228,216,0.12)" stroke-dasharray="4 6"/>
 <text x="20" y="314" class="dg-lv">1</text><line x1="60" y1="220" x2="1160" y2="220" stroke="rgba(233,228,216,0.12)" stroke-dasharray="4 6"/>
-<text x="20" y="214" class="dg-lv">2</text><text x="64" y="444" class="dg-note">FLOOR · level 0 · the eight trial cages never open</text><g class="sp-links"></g>`;
+<text x="20" y="214" class="dg-lv">2</text><text x="64" y="444" class="dg-note">level 0 = lowest · the eight trial cages never open</text><g class="sp-links"></g>`;
 	for (let c = 0; c < 8; c++) {
 		const x = X(c);
 		h += `<rect class="sp-ghost" id="spg${c}" x="${x - 28}" y="${TOP(TARGET[c]) - 4}" width="56" height="82" rx="12"/>
