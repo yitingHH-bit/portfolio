@@ -559,11 +559,11 @@ ol.steps li::before { content: counter(st); position: absolute; left: 0; top: 1p
 :is(body.slides, body.fit) #other h2.section-title { font-size: 48px; }
 :is(body.slides, body.fit) #other .rcard p { font-size: 16.5px; } :is(body.slides, body.fit) #other .section-head { margin-bottom: 14px; }
 /* Second Skin cover: title left, intro video right */
-.ss-cover { display: grid; grid-template-columns: 0.78fr 1.7fr; gap: 30px; align-items: center; }
+.ss-cover { display: grid; grid-template-columns: 1fr 1.05fr; gap: 44px; align-items: center; }
 .ss-cover .ss-hero { padding: 0; }
 .ss-cover .ss-hero h1 { font-size: clamp(56px, 7vw, 104px); }
 .intro-vid { margin: 0; }
-.intro-vid video { aspect-ratio: 16 / 9; height: auto !important; flex: none !important; }
+.intro-vid video { aspect-ratio: 1056 / 970; height: auto !important; flex: none !important; }
 @media (max-width: 980px) { .ss-cover { grid-template-columns: 1fr; } }
 :is(body.slides, body.fit) .ss-cover .ss-hero h1 { font-size: 88px; } :is(body.slides, body.fit) .ss-cover .lead { font-size: 19px; }
 /* header: bigger nav (user 12-06) */
@@ -574,3 +574,17 @@ ol.steps li::before { content: counter(st); position: absolute; left: 0; top: 1p
 .nav-links a[aria-current="page"] { color: var(--accent); }
 @media (max-width: 1180px) { .nav-links { gap: 18px; } .nav-links a { font-size: 15.5px; } .logo { font-size: 26px; } }
 @media (max-width: 860px) { .nav-links { top: 72px; } .nav-links a { font-size: 18px; } }
+
+/* Other projects split into two screens: two big cards, then the narrative channel on its own */
+.other2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+@media (max-width: 980px) { .other2 { grid-template-columns: 1fr; } }
+#other .rcard .thumb, :is(body.slides, body.fit) #other .rcard .thumb { aspect-ratio: 16 / 9; }
+:is(body.slides, body.fit) #other .rcard p { font-size: 17.5px; }
+.rcard.wide { flex-direction: row; }
+#narrative .rcard.wide .thumb, :is(body.slides, body.fit) #narrative .rcard.wide .thumb { flex: 0 0 60%; aspect-ratio: auto; min-height: 560px; }
+.rcard.wide .body { padding: 28px 30px; display: flex; flex-direction: column; justify-content: center; }
+.rcard.wide .body p { font-size: 18px; }
+@media (max-width: 980px) {
+	.rcard.wide { flex-direction: column; }
+	#narrative .rcard.wide .thumb { aspect-ratio: 16 / 9; min-height: 0; }
+}
