@@ -22,6 +22,21 @@
 		reveals.forEach(el => io.observe(el));
 	}
 
+	// videos: load and play only while on screen, pause when scrolled away (keeps page weight low)
+	const vids = document.querySelectorAll("video[data-auto]");
+	if (!("IntersectionObserver" in window)) {
+		vids.forEach(v => { v.autoplay = true; v.load(); });
+	} else {
+		const vio = new IntersectionObserver(entries => {
+			entries.forEach(e => {
+				const v = e.target;
+				if (e.isIntersecting) { if (!reduce) v.play().catch(() => {}); }
+				else if (!v.paused) v.pause();
+			});
+		}, { threshold: 0.25 });
+		vids.forEach(v => vio.observe(v));
+	}
+
 	// lightbox for galleries and zoomable screenshots
 	const box = document.getElementById("lightbox");
 	if (box) {
