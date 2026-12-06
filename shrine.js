@@ -36,6 +36,18 @@
 <text x="${x}" y="-10" class="dg-name">${L[c]}</text>
 <text x="${x + 44}" y="44" class="sp-arrow" id="spa${c}"></text></g>`;
 	}
+	// the reward cage: hidden above the hall until the trial is solved, then it drops to the floor between D and E
+	const RX = 599, sparks = [...Array(12)].map((_, i) => `<circle class="sp-spark" cx="${RX - 40 + (i * 37) % 80}" cy="${360 + (i * 13) % 40}" r="${2 + i % 3}" style="animation-delay:${1 + i * .13}s"/>`).join("");
+	const dust = [-1, 1].flatMap(d => [0, 1, 2].map(k => `<ellipse class="sp-dust" cx="${RX + d * 30}" cy="418" rx="${10 - k * 2}" ry="${5 - k}" style="--dx:${d * (40 + k * 26)}px;animation-delay:${.78 + k * .05}s"/>`)).join("");
+	const rays = [...Array(12)].map((_, i) => { const a = i * Math.PI / 6; return `<line x1="${RX + Math.cos(a) * 58}" y1="${374 + Math.sin(a) * 58}" x2="${RX + Math.cos(a) * 128}" y2="${374 + Math.sin(a) * 128}"/>`; }).join("");
+	h += `<defs><radialGradient id="spRewGlow"><stop offset="0" stop-color="#ffe08a" stop-opacity=".75"/><stop offset=".45" stop-color="#e9b44c" stop-opacity=".25"/><stop offset="1" stop-color="#e9b44c" stop-opacity="0"/></radialGradient></defs>
+<g class="sp-reward" aria-hidden="true"><circle class="sp-rglow" cx="${RX}" cy="374" r="150" fill="url(#spRewGlow)"/><g class="sp-rays" style="transform-origin:${RX}px 374px">${rays}</g>${dust}
+<g class="sp-rfall"><line x1="${RX}" y1="-700" x2="${RX}" y2="326" class="sp-rchain"/>
+<rect class="sp-rbody" x="${RX - 34}" y="326" width="68" height="94" rx="12"/>
+<path class="sp-relic" d="M${RX} 350 L${RX + 14} 373 L${RX} 396 L${RX - 14} 373 Z"/>
+<line x1="${RX - 17}" y1="330" x2="${RX - 17}" y2="416" class="sp-rbar"/><line x1="${RX + 17}" y1="330" x2="${RX + 17}" y2="416" class="sp-rbar"/>
+<rect class="sp-rdoor" x="${RX - 34}" y="326" width="34" height="94" rx="8" style="transform-origin:${RX - 34}px 373px"/>
+<text x="${RX}" y="314" class="sp-rname">REWARD</text></g>${sparks}</g>`;
 	N.forEach((n, s) => {
 		h += `<g class="sp-stele" id="sps${s}" tabindex="0" role="button" aria-label="${n} stele"><rect x="${SX(s) - 52}" y="482" width="104" height="44" rx="6"/><text x="${SX(s)}" y="511">${n}</text></g>`;
 	});
@@ -84,25 +96,40 @@
 		if (lv(c) !== 0) { say(`Cage ${L[c]} hangs at level ${lv(c)}. Only a cage on the floor can be opened.`); return; }
 		op[c] = true; say(`Cage ${L[c]} opens. It stays open.`); check(); draw();
 	};
+	let rewT = [];
 	const check = () => {
-		if (!won && op.every(Boolean) && TARGET.every((t, c) => lv(c) === t)) { won = true; say("Eight voices fall silent. Something descends from above."); }
+		if (!won && op.every(Boolean) && TARGET.every((t, c) => lv(c) === t)) {
+			won = true; say("Eight voices fall silent. Something descends from above.");
+			// the eight cages finish moving first, then the reward cage drops, lands with a thud, and opens
+			rewT.push(setTimeout(() => pnl.classList.add("sp-rew"), 900));
+			rewT.push(setTimeout(() => { floorG.classList.remove("thud"); void floorG.getBBox(); floorG.classList.add("thud"); }, 900 + 780));
+			rewT.push(setTimeout(() => say("The reward cage comes down, and its door opens."), 900 + 1500));
+			rounds[rounds.length - 1]?.classList.add("sp-gift");
+		}
 	};
 	const markRound = i => rounds.forEach((r, k) => { r.classList.toggle("sp-now", k === i); r.classList.toggle("sp-done", i >= 0 && k < i); });
-	const reset = () => { sw = [true, false, false, false]; op = Array(8).fill(false); won = false; hov = -1; markRound(-1); draw(); };
+	const reset = () => { rewT.forEach(clearTimeout); rewT = []; pnl.classList.remove("sp-rew"); floorG.classList.remove("thud"); rounds.forEach(r => r.classList.remove("sp-gift")); sw = [true, false, false, false]; op = Array(8).fill(false); won = false; hov = -1; markRound(-1); draw(); };
 	const stop = () => { clearTimeout(timer); timer = null; bar.querySelector('[data-a="play"]').textContent = "▶ Replay my solution"; };
 
+	// one round as timed steps: show the stele's links, wake it, wait for the cages to land, then open
+	const roundSteps = (i, q) => {
+		SOL[i][0].forEach(s => { q.push([() => { hov = s; draw(); }, 420]); q.push([() => toggle(s), 820]); });
+		SOL[i][1].forEach(c => q.push([() => { hov = -1; open(c); }, 480]));
+		q.push([() => { hov = -1; draw(); }, 120]);
+	};
+	const run = (q, done) => {
+		const step = () => { if (!q.length) { timer = null; done?.(); return; } const [fn, ms] = q.shift(); fn(); timer = setTimeout(step, ms); };
+		timer = setTimeout(step, 300);
+	};
 	const play = () => {
 		stop(); reset();
 		const q = [];
-		SOL.forEach(([touch, opens], i) => {
-			q.push(() => { markRound(i); hov = -1; draw(); say(`Round ${i + 1}`); });
-			touch.forEach(s => { q.push(() => { hov = s; draw(); }); q.push(() => { toggle(s); }); });
-			opens.forEach(c => q.push(() => { hov = -1; open(c); }));
+		SOL.forEach((_, i) => {
+			q.push([() => { markRound(i); hov = -1; draw(); say(`Round ${i + 1}`); }, 350]);
+			roundSteps(i, q);
 		});
-		q.push(() => { hov = -1; draw(); });
 		bar.querySelector('[data-a="play"]').textContent = "■ Stop";
-		const step = () => { if (!q.length) { timer = null; bar.querySelector('[data-a="play"]').textContent = "▶ Replay my solution"; return; } q.shift()(); timer = setTimeout(step, 650); };
-		timer = setTimeout(step, 300);
+		run(q, () => { bar.querySelector('[data-a="play"]').textContent = "▶ Replay my solution"; });
 	};
 
 	// ---- input
@@ -135,11 +162,8 @@
 		for (let r = 0; r < i; r++) { const [t, o] = SOL[r]; t.forEach(s => { sw[s] = !sw[s]; }); o.forEach(c => { op[c] = true; }); }
 		check(); markRound(i); hov = -1; draw(); say(`Round ${i + 1}`);
 		const q = [];
-		SOL[i][0].forEach(s => { q.push(() => { hov = s; draw(); }); q.push(() => toggle(s)); });
-		SOL[i][1].forEach(c => q.push(() => { hov = -1; open(c); }));
-		q.push(() => { hov = -1; draw(); });
-		const step = () => { if (!q.length) { timer = null; return; } q.shift()(); timer = setTimeout(step, 550); };
-		timer = setTimeout(step, 350);
+		roundSteps(i, q);
+		run(q);
 	};
 	rounds.forEach((r, i) => {
 		r.classList.add("sp-pick"); r.tabIndex = 0; r.setAttribute("role", "button"); r.setAttribute("aria-label", `Show round ${i + 1}`);
