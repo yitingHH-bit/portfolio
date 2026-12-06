@@ -678,3 +678,13 @@ ol.rounds .r-v { font-size: 15px; }
 .gr-chain .gr-link-b { stroke: #e9b44c; stroke-width: 1.6; stroke-dasharray: 9 4; stroke-dashoffset: 6.5; opacity: .85; }
 .gr-chain .gr-hook { fill: #e9b44c; }
 @media (max-width: 900px) { .gr-chain { display: none; } }
+
+/* Small Shrine clip: cage letters A-H over the video (camera is fixed; x = cage column) */
+.cage-vid { position: relative; flex: 1; min-height: 0; display: flex; }
+.cage-labels { position: absolute; left: 0; right: 0; top: 10px; height: 0; pointer-events: none; }
+.cage-labels .cl { position: absolute; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 3px; padding: 3px 9px; border-radius: 6px; font: 700 15px var(--mono); color: #e8e2d8; background: rgba(10,8,7,.78); border: 1px solid rgba(255,255,255,.22); }
+.cage-labels .cl i { font-style: normal; font-size: 15px; }
+.cage-labels .cl.up { border-color: #3fb7b0; color: #8fe3dc; }
+.cage-labels .cl.down { border-color: #e0563f; color: #ff9a86; }
+.cage-labels .cl.floor { border-color: #e9b44c; color: #f2d27a; }
+.rule-list .up { color: #3fb7b0; font-weight: 700; } .rule-list .down { color: #e0563f; font-weight: 700; }
