@@ -56,7 +56,7 @@
 
 	let timer = null, held = 0, visible = false;
 	const sync = () => {
-		if (visible && !timer) timer = setInterval(() => { if (Date.now() > held) go((cur + 1) % rows.length); }, 2600);
+		if (visible && !timer) timer = setInterval(() => { if (Date.now() > held) go((cur + 1) % rows.length); }, 1800);
 		if (!visible && timer) { clearInterval(timer); timer = null; }
 	};
 	rows.forEach((r, i) => {

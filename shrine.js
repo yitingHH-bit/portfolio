@@ -101,7 +101,7 @@
 		});
 		q.push(() => { hov = -1; draw(); });
 		bar.querySelector('[data-a="play"]').textContent = "■ Stop";
-		const step = () => { if (!q.length) { timer = null; bar.querySelector('[data-a="play"]').textContent = "▶ Replay my solution"; return; } q.shift()(); timer = setTimeout(step, 1000); };
+		const step = () => { if (!q.length) { timer = null; bar.querySelector('[data-a="play"]').textContent = "▶ Replay my solution"; return; } q.shift()(); timer = setTimeout(step, 650); };
 		timer = setTimeout(step, 300);
 	};
 
@@ -127,6 +127,24 @@
 		if (a === "ghost") { pnl.classList.toggle("sp-ghosts"); e.target.textContent = pnl.classList.contains("sp-ghosts") ? "Hide wall carving" : "Show wall carving"; }
 		if (a === "play") { if (timer) stop(); else play(); }
 		if (a === "reset") { stop(); reset(); say("Reset. Only Stone is awake, as at the start."); }
+	});
+
+	// click a round in the solution table: jump straight to it (earlier rounds applied at once), then play just that round
+	const jump = i => {
+		stop(); touched = true; reset();
+		for (let r = 0; r < i; r++) { const [t, o] = SOL[r]; t.forEach(s => { sw[s] = !sw[s]; }); o.forEach(c => { op[c] = true; }); }
+		check(); markRound(i); hov = -1; draw(); say(`Round ${i + 1}`);
+		const q = [];
+		SOL[i][0].forEach(s => { q.push(() => { hov = s; draw(); }); q.push(() => toggle(s)); });
+		SOL[i][1].forEach(c => q.push(() => { hov = -1; open(c); }));
+		q.push(() => { hov = -1; draw(); });
+		const step = () => { if (!q.length) { timer = null; return; } q.shift()(); timer = setTimeout(step, 550); };
+		timer = setTimeout(step, 350);
+	};
+	rounds.forEach((r, i) => {
+		r.classList.add("sp-pick"); r.tabIndex = 0; r.setAttribute("role", "button"); r.setAttribute("aria-label", `Show round ${i + 1}`);
+		r.addEventListener("click", () => jump(i));
+		r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(i); } });
 	});
 
 	reset();

@@ -20,12 +20,11 @@
 		near[y * W + x] = block[y * W + x] ? 0 : Math.max(0, 1 - (d - 1) / 2.2);
 	}
 
-	const P = { goal: 100, step: 0.5, crash: 20, nearw: 1 };
+	const P = { goal: 100, step: 0.5, crash: 20, nearw: 0 };   // near-miss term kept at 0 (no slider)
 	const PRESETS = {
 		nocrash: { goal: 100, step: 0.5, crash: 0, nearw: 0, label: "No collision penalty" },
-		balanced: { goal: 100, step: 0.5, crash: 20, nearw: 1, label: "Balanced" },
-		cautious: { goal: 100, step: 0.2, crash: 20, nearw: 6, label: "Over-cautious" },
-		notworth: { goal: 10, step: 0.5, crash: 20, nearw: 1, label: "Goal not worth it" },
+		balanced: { goal: 100, step: 0.5, crash: 20, nearw: 0, label: "Balanced" },
+		notworth: { goal: 10, step: 0.5, crash: 20, nearw: 0, label: "Goal not worth it" },
 	};
 
 	const solve = () => {
@@ -81,7 +80,7 @@
 				? `Nothing in the reward says crashing is bad, so the shortest route goes straight through ${res.crashes} obstacle cells.`
 				: P.nearw >= 3
 					? "The near-miss penalty outweighs the time cost: it takes the long, wide, safe way round."
-					: "It reaches the goal and keeps clear of obstacles: the behaviour we wanted.";
+					: "It goes round the obstacles and reaches the goal without a single collision: the behaviour we wanted.";
 		t0 = performance.now();
 	};
 
@@ -136,12 +135,12 @@
 	const markPreset = k => lab.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("on", b.dataset.preset === k));
 	const usePreset = k => { Object.assign(P, PRESETS[k]); delete P.label; markPreset(k); update(); };
 	lab.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => { touched = true; stopAuto(); usePreset(b.dataset.preset); }));
-	const order = ["nocrash", "balanced", "cautious", "notworth"];
+	const order = ["nocrash", "balanced", "notworth"];
 	const stopAuto = () => { clearInterval(auto); auto = null; };
 	new IntersectionObserver(es => {
 		if (es[0].isIntersecting && !touched && !auto && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
 			let i = 0; usePreset(order[0]);
-			auto = setInterval(() => { if (touched) return stopAuto(); i = (i + 1) % order.length; usePreset(order[i]); }, 6000);
+			auto = setInterval(() => { if (touched) return stopAuto(); i = (i + 1) % order.length; usePreset(order[i]); }, 4000);
 		} else if (!es[0].isIntersecting) stopAuto();
 	}, { threshold: 0.4 }).observe(lab);
 

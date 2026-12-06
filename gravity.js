@@ -98,7 +98,7 @@
 	const tick = () => { if (Date.now() > held) go((cur + 1) % 4); };
 	const sync = () => {
 		const run = visible && !hovering && !calm;
-		if (run && !timer) { if (cur < 0) go(0); timer = setInterval(tick, 3400); }
+		if (run && !timer) { if (cur < 0) go(0); timer = setInterval(tick, 2400); }
 		if (!run && timer) { clearInterval(timer); timer = null; }
 	};
 	new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && cur < 0) go(0); sync(); }, { threshold: 0.35 }).observe(flowPnl);
