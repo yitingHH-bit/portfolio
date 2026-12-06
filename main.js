@@ -59,8 +59,18 @@
 	document.body.classList.add("slides");
 	document.querySelectorAll("[data-reveal]").forEach(el => el.classList.add("in"));
 	document.querySelectorAll("img[loading=lazy]").forEach(img => img.loading = "eager");
+	document.querySelectorAll("video").forEach(v => v.removeAttribute("controls"));   // clean frames for PPT/PDF
 	// on screen: fit each slide to the window width; when printing: exact 1920×1080
 	const fit = () => document.body.style.setProperty("--slide-zoom", Math.min(1.2, (innerWidth - 20) / 1600));
+	// ?slides&only=N shows just slide N (1-based) at exactly 1920×1080, for PPT screenshots
+	const only = parseInt(new URLSearchParams(location.search).get("only"), 10);
+	if (only > 0) {
+		document.querySelectorAll(".slide").forEach((el, i) => { if (i !== only - 1) el.style.display = "none"; else el.style.margin = "0"; });
+		document.body.style.margin = "0";
+		document.body.style.setProperty("--slide-zoom", 1.2);
+		document.querySelectorAll("video").forEach(v => { v.removeAttribute("src"); v.load(); });   // show the poster still
+		return;
+	}
 	fit(); addEventListener("resize", fit);
 	addEventListener("beforeprint", () => document.body.style.setProperty("--slide-zoom", 1.2));
 	addEventListener("afterprint", fit);
