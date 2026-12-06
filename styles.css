@@ -909,3 +909,5 @@ ol.rounds li.sp-gift .mv.win { animation: sp-gift 1.4s ease-in-out infinite; }
 @keyframes sp-gift { 50% { box-shadow: 0 0 14px 2px rgba(255,211,107,.7); color: #ffe08a; } }
 @media (prefers-reduced-motion: reduce) { .sp-reward *, .sp-reward { animation: none !important; opacity: 1; } }
 
+
+.proj-tag.inhead { position: static; flex: none; align-self: end; }
