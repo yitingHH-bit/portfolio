@@ -642,3 +642,5 @@ ol.rounds .r-v { font-size: 15px; }
 .hero-photo { flex: 0 0 auto; width: 190px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 30px rgba(0,0,0,.5); filter: grayscale(.15) contrast(1.02); }
 :is(body.slides, body.fit) .hero-photo { width: 230px; }
 @media (max-width: 700px) { .hero-id { flex-direction: column; align-items: flex-start; gap: 18px; } .hero-photo { width: 140px; } }
+.overview .p-stat { grid-column: span 4; }
+@media (max-width: 900px) { .overview .p-stat { grid-column: span 12; } }
