@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Nomenveil: Where Truth Rots — Jiancai Hou</title>
 	<meta name="description" content="Nomenveil: a third-person horror game by Jiancai Hou. Trailer, world, and the design of the Gravity Room and the Small Shrine.">
-	<link rel="stylesheet" href="styles.css?v=20261207j">
+	<link rel="stylesheet" href="styles.css?v=20261207r">
 	<link rel="icon" href="data:,">
 </head>
 <body>
@@ -20,6 +20,7 @@
 			<a href="nomenveil.html" aria-current="page">Nomenveil</a>
 			<a href="secondskin.html">Second Skin</a>
 			<a href="ml.html">Machine Learning</a>
+			<a href="narrative.html">Narrative</a>
 			<a href="other.html">Other Projects</a>
 			<a href="other.html#credits">Credits &amp; AI use</a>
 			<a href="index.html#contact">Contact</a>
@@ -36,7 +37,7 @@
 			<span class="status"><span class="dot"></span>01 · MAIN GAME · STEAM PAGE LIVE</span>
 			<h1 class="sr-only">Nomenveil: Where Truth Rots</h1>
 			<img class="hero-logo" src="assets/nomenveil/logo.webp" alt="Nomenveil: Where Truth Rots">
-			<p class="hero-sub">A third-person horror game told through places, objects and fragments. Designed, written, built and programmed by <b>Jiancai Hou</b>.</p>
+			<p class="hero-sub">A third-person horror game told through places, objects and fragments. Designed, built and programmed by <b>Jiancai Hou</b>. Story developed together with <a href="https://lokeysouls.com/" target="_blank" rel="noopener">Lokey</a>.</p>
 			<div class="btn-row">
 				<a class="btn primary" href="#nomenveil">Trailer &amp; design ↓</a>
 				<a class="btn" href="https://store.steampowered.com/app/5768560/" target="_blank" rel="noopener">Steam page ↗</a>
@@ -64,7 +65,7 @@
 						<span class="hl">Solo</span><span>Unity · C#</span><span>Blender</span><span>2026 – now</span>
 					</div>
 					<p>A third-person horror game set in a world of Gothic, Victorian and sci-fi wasteland ruins. The look is PS2-era pixel art in grey tones with red. The story is told in fragments, through places, objects and what the player finds, rather than through long text.</p>
-					<div class="role">My role: concept, story, scene and level design in Blender, gameplay programming in Unity/C#, the trailer and the Steam store page. Character design by Anatoly Arkhipov (see <a href="other.html#credits">Credits</a>).</div>
+					<div class="role">My role: concept, story (developed together with <a href="https://lokeysouls.com/" target="_blank" rel="noopener">Lokey</a>, writer of the Souls lore site <i>Lokey Lore</i>), scene and level design in Blender, gameplay programming in Unity/C#, the trailer and the Steam store page. Character design by Anatoly Arkhipov; statue design (the Small Shrine lion, the Great Temple statue) by Subotai (see <a href="other.html#credits">Credits</a>).</div>
 					<div class="btn-row">
 						<a class="btn primary" href="https://store.steampowered.com/app/5768560/" target="_blank" rel="noopener">Steam page ↗</a>
 						<a class="btn" href="#level-design">Level design ↓</a>
@@ -131,6 +132,20 @@
 		</div>
 	</section>
 
+	<section class="slide section tight" id="shrine-overview" data-slide="01 Nomenveil · Small Shrine · Overview">
+		<div class="wrap">
+			<div class="board-head" data-reveal>
+				<div>
+					<span class="eyebrow">01 · Nomenveil · Small Shrine · Overview</span>
+					<h3 class="slide-title">The whole shrine in one view</h3>
+				</div>
+			</div>
+			<figure class="pnl pic shrine-wide" data-reveal><img src="assets/nomenveil/shrine_overview_ironrule.webp" alt="The Small Shrine at night: the 1.7 m player by the lectern on the left, the witness cage, eight iron cages hanging across the hall and the four steles on the right" loading="lazy">
+				<figcaption><em>00</em><b>Design scene, night</b> Player (1.7 m) at the lectern · witness cage far left · eight cages · four steles on the right.</figcaption></figure>
+		</div>
+	</section>
+
+
 	<section class="slide section tight" id="shrine" data-slide="01 Nomenveil · Small Shrine · Clues">
 		<div class="wrap">
 			<div class="board-head" data-reveal>
@@ -138,19 +153,19 @@
 					<span class="eyebrow">01 · Nomenveil · Original game design</span>
 					<h3 class="slide-title">The Small Shrine: the trial of the Four Witnesses</h3>
 				</div>
-				<div class="facts"><span class="hl">Environmental puzzle</span><span class="hl">Story gives the rules</span><span>Side view</span><span>Night only</span></div>
+				<ul class="intent"><li><b>First puzzle of the game:</b> teaches how puzzles work.</li><li><b>Night only:</b> by day you can explore, but nothing triggers.</li><li><b>Puzzle tied to story:</b> fragmented narrative.</li></ul>
 			</div>
 			<div class="board clues" data-reveal>
 				<figure class="pnl pic"><video src="assets/nomenveil/shrine_book.mp4" muted autoplay loop playsinline preload="auto" aria-label="The witness cage, then the book is laid on the lectern and its light wakes"></video>
-					<figcaption><em>01</em><b>The book</b> From the witness cage to the lectern: the book is laid down and the light wakes.</figcaption></figure>
+					<figcaption><em>01</em><b>The book</b> Taken from the dead witness, laid on the lectern: the light wakes.</figcaption></figure>
 				<figure class="pnl pic"><video src="assets/nomenveil/shrine_wall.mp4" muted autoplay loop playsinline preload="auto" aria-label="Moving in on the carved cage relief on the back wall"></video>
 					<figcaption><em>02</em><b>The wall</b> Carved cages and chains on the back wall.</figcaption></figure>
 				<figure class="pnl pic"><video src="assets/nomenveil/shrine_steles.mp4" muted autoplay loop playsinline preload="auto" aria-label="Passing the four steles; each relief trembles when touched"></video>
 					<figcaption><em>03</em><b>The steles</b> Touch a relief and it trembles.</figcaption></figure>
 				<div class="pnl span2"><span class="tag">Clues in the room</span>
 					<ul class="rule-list">
-						<li><b>Only at night</b> the prisoner in a cage can be spoken to. He gives the player his book, <i>The Four Witnesses</i>, full of hints.</li>
-						<li><b>The book goes on the lectern.</b> Until it is read there, the steles stay silent.</li>
+						<li><b>Only at night</b> the dead witness in a cage speaks: <i>“Take the book. The dead have little use for instructions.”</i> By day, nothing. This is the one book, <i>The Four Witnesses</i>.</li>
+						<li><b>The same book goes on the lectern.</b> Only there can it be read; reading it to the end wakes the steles.</li>
 						<li><b>The wall relief</b> is a clue too: eight carved cages at set heights under one high cage.</li>
 						<li><b>The four steles</b> hold the history of this place.</li>
 					</ul>
@@ -189,13 +204,13 @@
 				</div>
 				<div class="pnl span3"><span class="tag">Core loop</span>
 					<div class="flow loop">
-						<div class="node"><em>01</em><b>A voice at night</b><span>A caged prisoner speaks and gives his book, <i>The Four Witnesses</i>.</span></div>
-						<div class="node"><em>02</em><b>Read</b><span>Book on the lectern. Its verses are the only instructions; then the steles wake.</span></div>
-						<div class="repeat"><span class="rep-label">Repeat · about 20 moves</span>
+						<div class="node"><em>01</em><b>A voice at night</b><span>The dead witness in a cage speaks only at night and gives up the book, <i>The Four Witnesses</i>.</span></div>
+						<div class="node"><em>02</em><b>Place &amp; read</b><span>Laid on the lectern, the same book can be read. Its verses are the only instructions; reading to the end wakes the steles.</span></div>
+						<div class="repeat"><span class="rep-label">Repeat · 19 moves in my solution</span>
 							<div class="node"><em>03</em><b>Touch a stele</b><span>Four cages move: two up, two down.</span></div>
 							<div class="node"><em>04</em><b>Open</b><span>A cage on the floor opens and stays open.</span></div>
 						</div>
-						<div class="node win"><em>05</em><b>Eight open</b><span>Right pattern left hanging: the reward cage comes down.</span></div>
+						<div class="node win"><em>05</em><b>Eight open</b><span>All eight open and the cages hang at the heights carved on the wall: the reward cage comes down.</span></div>
 					</div>
 				</div>
 			</div>
@@ -269,13 +284,22 @@
 						<li><b>Three heights.</b> Only a cage on the floor (level 0) can be opened.</li>
 						<li><b>One stele, four cages.</b> <i>“A footfall seldom troubles one chain alone.”</i></li>
 						<li><b>Freed stays freed.</b> <i>“No freed lock asks twice.”</i></li>
-						<li class="ok"><b>Win:</b> all eight open, right pattern left hanging → reward cage drops.</li>
-						<li class="bad"><b>Punish:</b> press too many steles at once → stone shivers, spikes rise. <i>“Beware the teeth below.”</i></li>
+						<li class="ok"><b>Win:</b> all eight open and the heights match the wall carving → <i>“Eight voices fall silent.”</i> The reward cage drops.</li>
+						<li class="bad"><b>Overload:</b> more than two steles awake at once → the floor shivers. <i>“Beware the teeth below.”</i> A spike trap is planned here.</li>
 					</ul>
 				</div>
-				<div class="pnl span3"><span class="tag">Correct solution</span>
-					<div class="moves"><span class="mv press">Child</span><i>→</i><span class="mv open">E</span><i>→</i><span class="mv press">Stone</span><i>→</i><span class="mv press">Child</span><i>→</i><span class="mv open">A</span><i>→</i><span class="mv open">F</span><i>→</i><span class="mv press">Child</span><i>→</i><span class="mv press">Serpent</span><i>→</i><span class="mv open">B</span><i>→</i><span class="mv press">Child</span><i>→</i><span class="mv open">G</span><i>→</i><span class="mv press">Serpent</span><i>→</i><span class="mv press">Sword</span><i>→</i><span class="mv open">C</span><i>→</i><span class="mv open">H</span><i>→</i><span class="mv press">Stone</span><i>→</i><span class="mv press">Sword</span><i>→</i><span class="mv open">D</span><i>→</i><span class="mv press">Sword</span><i>→</i><span class="mv win">Reward</span></div>
-					<p class="legend"><span class="mv press">Stele</span> touch a stele <span class="mv open">A</span> open that cage &nbsp;·&nbsp; Order matters: lowering one cage lifts another. I replayed this whole line through the controller in Unity to check the puzzle can always be solved.</p>
+				<div class="pnl span3"><span class="tag">Correct solution · 7 rounds</span>
+					<ol class="rounds">
+<li class="keys"><em>Round</em><div class="r-row">Touch</div><div class="r-row">Awake</div><div class="r-row">Open</div></li>
+<li><em>01</em><div class="r-row"><span class="mv press">Child</span></div><div class="r-row"><span class="r-v">Stone, Child</span></div><div class="r-row"><span class="mv open">E</span></div></li>
+<li><em>02</em><div class="r-row"><span class="mv press">Stone</span><span class="mv press">Child</span></div><div class="r-row"><span class="r-v">none</span></div><div class="r-row"><span class="mv open">A</span><span class="mv open">F</span></div></li>
+<li><em>03</em><div class="r-row"><span class="mv press">Child</span><span class="mv press">Serpent</span></div><div class="r-row"><span class="r-v">Child, Serpent</span></div><div class="r-row"><span class="mv open">B</span></div></li>
+<li><em>04</em><div class="r-row"><span class="mv press">Child</span></div><div class="r-row"><span class="r-v">Serpent</span></div><div class="r-row"><span class="mv open">G</span></div></li>
+<li><em>05</em><div class="r-row"><span class="mv press">Serpent</span><span class="mv press">Sword</span></div><div class="r-row"><span class="r-v">Sword</span></div><div class="r-row"><span class="mv open">C</span><span class="mv open">H</span></div></li>
+<li><em>06</em><div class="r-row"><span class="mv press">Stone</span><span class="mv press">Sword</span></div><div class="r-row"><span class="r-v">Stone</span></div><div class="r-row"><span class="mv open">D</span></div></li>
+<li class="end"><em>07</em><div class="r-row"><span class="mv press">Sword</span></div><div class="r-row"><span class="r-v">Stone, Sword</span></div><div class="r-row"><span class="mv win">Reward</span></div></li>
+					</ol>
+					<p class="legend">Start: only Stone awake. Each round: touch steles until a cage sits on the floor, then open it; opened cages stay open. 19 moves (shortest: 15), checked against the trial controller.</p>
 				</div>
 			</div>
 		</div>
@@ -294,8 +318,8 @@
 			<div class="board mocap" data-reveal>
 				<figure class="pnl pic"><video src="assets/nomenveil/boss_mocap.mp4" poster="assets/nomenveil/boss_mocap_cover.jpg" muted autoplay loop playsinline controls preload="metadata" aria-label="Side by side: me recording a move at home, the motion capture solve, and the retargeted boss animation"></video>
 					<figcaption><em>05</em><b>Boss: The Agony Believer</b> Me → mocap → boss.</figcaption></figure>
-				<figure class="pnl pic"><div class="placeholder">SECOND MOCAP VIDEO<br>coming soon</div>
-					<figcaption><em>06</em><b>Second capture</b> Video coming.</figcaption></figure>
+				<figure class="pnl pic"><video src="assets/nomenveil/boss_room.mp4" poster="assets/nomenveil/boss_room_cover.jpg" muted autoplay loop playsinline controls preload="metadata" aria-label="In-game shot of the boss room: the hall, the player looking up at the 15-metre giant, the giant stepping closer and stomping, the player thrown off their feet"></video>
+					<figcaption><em>06</em><b>In game: the stomp</b> Unity footage. The 15 m giant against the 1.7 m player.</figcaption></figure>
 				<div class="pnl tall"><span class="tag">What I did</span>
 					<p>I used an open-source motion capture tool to record my own movements and convert them into character animations. I then processed the animations in Blender and integrated them into my game’s combat system in Unity.</p>
 					<p>My focus was on <b>designing combat movements</b>, <b>improving animation transitions</b>, and <b>balancing realistic movements with responsive gameplay</b>.</p>
@@ -327,7 +351,7 @@
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer"><img alt=""></div>
-<script src="main.js?v=20261207j"></script>
-<script src="spiders.js?v=20261207j"></script>
+<script src="main.js?v=20261207r"></script>
+<script src="spiders.js?v=20261207r"></script>
 </body>
 </html>

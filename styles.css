@@ -581,10 +581,51 @@ ol.steps li::before { content: counter(st); position: absolute; left: 0; top: 1p
 #other .rcard .thumb, :is(body.slides, body.fit) #other .rcard .thumb { aspect-ratio: 16 / 9; }
 :is(body.slides, body.fit) #other .rcard p { font-size: 17.5px; }
 .rcard.wide { flex-direction: row; }
-#narrative .rcard.wide .thumb, :is(body.slides, body.fit) #narrative .rcard.wide .thumb { flex: 0 0 60%; aspect-ratio: auto; min-height: 560px; }
+#narrative .rcard.wide > .thumb { flex: 0 0 60%; aspect-ratio: auto; min-height: 560px; }
 .rcard.wide .body { padding: 28px 30px; display: flex; flex-direction: column; justify-content: center; }
 .rcard.wide .body p { font-size: 18px; }
 @media (max-width: 980px) {
 	.rcard.wide { flex-direction: column; }
 	#narrative .rcard.wide .thumb { aspect-ratio: 16 / 9; min-height: 0; }
 }
+
+/* Narrative screen: Bilibili / YouTube switch on the channel picture, big channel buttons */
+#narrative .chan { flex: 0 0 60%; display: flex; flex-direction: column; background: #000; }
+#narrative .chan .thumb, :is(body.slides, body.fit) #narrative .chan .thumb { flex: 1 1 auto; aspect-ratio: auto; min-height: 500px; transition: background-image .2s; }
+.chan-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); background: var(--panel); }
+.chan-tabs button { flex: 1; padding: 14px 18px; font: 600 18px var(--sans, inherit); letter-spacing: .02em; color: #a59e93; background: transparent; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
+.chan-tabs button:hover { color: var(--text); }
+.chan-tabs button.on { color: var(--text); border-bottom-color: var(--accent); background: rgba(255,255,255,.04); }
+.chan-links { margin-top: 14px; }
+.chan-links .btn { font-size: 17px; padding: 13px 22px; }
+@media (max-width: 980px) { #narrative .chan .thumb { aspect-ratio: 16 / 9; min-height: 0; } }
+
+/* Overview: four project tiles in the bottom row */
+.overview .tile { grid-column: span 3; }
+@media (max-width: 980px) { .overview .tile { grid-column: span 12; } }
+/* show the whole channel screenshot, never cropped */
+#narrative .chan .thumb, :is(body.slides, body.fit) #narrative .chan .thumb { background-size: contain; background-color: #fff; min-height: 0; aspect-ratio: 1753 / 940; flex: none; }
+#narrative .chan { justify-content: center; }
+
+/* Second Skin: one recorded story arc (video + numbered beats) */
+.board.arc { grid-template-columns: 600px 1fr; align-items: stretch; }
+.arc-vid video { width: 100%; aspect-ratio: 1056 / 1048; height: auto !important; flex: none !important; background: #000; }
+ol.arc-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+ol.arc-steps li { display: grid; grid-template-columns: 38px 1fr; gap: 10px; font-size: 18px; line-height: 1.5; }
+ol.arc-steps em { font: normal 700 15px var(--mono); color: var(--teal); padding-top: 3px; }
+ol.arc-steps b { font-family: var(--serif); font-size: 22px; font-weight: 500; margin-right: 6px; }
+@media (max-width: 980px) { .board.arc { grid-template-columns: 1fr; } }
+
+/* shrine solution as rounds */
+ol.rounds { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: 74px repeat(7, 1fr); gap: 8px; }
+ol.rounds li { border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 8px 10px; background: rgba(255,255,255,.02); display: flex; flex-direction: column; gap: 4px; }
+ol.rounds li.keys { border: 0; background: none; padding-left: 0; padding-right: 0; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+ol.rounds li.keys em { color: var(--muted); }
+ol.rounds li.end { border-color: var(--teal); }
+ol.rounds em { font: 700 13px var(--mono); color: var(--teal); font-style: normal; height: 18px; }
+ol.rounds .r-row { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; min-height: 30px; }
+ol.rounds .r-v { font-size: 15px; }
+.board-head ul.intent { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--teal); font-size: 15.5px; line-height: 1.45; max-width: 560px; }
+.board-head ul.intent b { color: var(--teal); font-weight: 600; }
+.board.rules .dia svg { display: block; width: 100%; max-height: 380px; }
+.shrine-wide img { display: block; width: 100%; aspect-ratio: 1920 / 756; object-fit: cover; }

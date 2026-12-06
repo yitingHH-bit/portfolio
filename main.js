@@ -75,3 +75,13 @@
 	};
 	apply(); addEventListener("resize", apply);
 })();
+
+// Channel picture: Bilibili / YouTube tabs swap the screenshot and where it links to
+document.querySelectorAll(".chan").forEach(chan => {
+	const thumb = chan.querySelector(".thumb");
+	chan.querySelectorAll(".chan-tabs button").forEach(btn => btn.addEventListener("click", () => {
+		chan.querySelectorAll(".chan-tabs button").forEach(b => { b.classList.toggle("on", b === btn); b.setAttribute("aria-selected", b === btn); });
+		thumb.style.backgroundImage = `url('${btn.dataset.img}')`;
+		thumb.href = btn.dataset.href;
+	}));
+});
