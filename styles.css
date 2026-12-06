@@ -823,10 +823,12 @@ ul.playlist li.hb:hover b { color: #f2d27a; }
 .tilt { transition: transform .25s ease-out, border-color .35s, box-shadow .35s; will-change: transform; }
 .hero-game .hero-bg { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .gallery.gl-live button { position: relative; overflow: hidden; }
-.gallery.gl-live img { filter: brightness(.38) saturate(.6); transition: filter .7s, transform .9s cubic-bezier(.2,.7,.2,1); }
-.gallery.gl-live button.lit img { filter: brightness(1.05) saturate(1); transform: scale(1.05); }
-.gl-name { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 6px; font: 700 12.5px var(--mono); letter-spacing: .06em; color: #f2d27a; background: rgba(10,8,7,.78); opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .4s; pointer-events: none; }
-.gallery.gl-live button.lit .gl-name { opacity: 1; transform: none; }
+.gallery.gl-live img { transition: transform 3.2s cubic-bezier(.2,.6,.2,1); }
+.gallery.gl-live button { transition: border-color .5s, box-shadow .5s; }
+.gallery.gl-live button.lit { border-color: #e9b44c; box-shadow: 0 0 0 1px #e9b44c, 0 10px 30px rgba(0,0,0,.5); }
+.gallery.gl-live button.lit img { transform: scale(1.12); }
+.gl-name { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 6px; font: 700 12.5px var(--mono); letter-spacing: .06em; color: #e8e2d8; background: rgba(10,8,7,.72); transition: color .4s, background .4s; pointer-events: none; }
+.gallery.gl-live button.lit .gl-name { color: #1b1817; background: #e9b44c; }
 .poi-layer { position: absolute; left: 0; top: 0; pointer-events: none; overflow: hidden; }
 .poi { position: absolute; width: 0; height: 0; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; }
 .poi i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #f2d27a; background: rgba(242,210,122,.25); animation: poi-pulse 1.8s ease-out infinite; }
@@ -907,5 +909,3 @@ ol.rounds li.sp-gift .mv.win { animation: sp-gift 1.4s ease-in-out infinite; }
 @keyframes sp-gift { 50% { box-shadow: 0 0 14px 2px rgba(255,211,107,.7); color: #ffe08a; } }
 @media (prefers-reduced-motion: reduce) { .sp-reward *, .sp-reward { animation: none !important; opacity: 1; } }
 
-.gallery.g3 { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 700px) { .gallery.g3 { grid-template-columns: 1fr 1fr; } }

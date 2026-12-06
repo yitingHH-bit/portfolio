@@ -42,7 +42,7 @@
 		hero.addEventListener("pointerleave", () => { heroBg.style.transform = ""; });
 	}
 
-	// ---- World gallery: dark until the lantern reaches a place; the lit one shows its name
+	// ---- World gallery: every picture stays fully visible with its name; one at a time slowly pushes in (gold frame)
 	const gal = $(".gallery");
 	if (gal) {
 		const btns = $$("button", gal);
