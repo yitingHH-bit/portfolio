@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Machine Learning — Jiancai Hou</title>
 	<meta name="description" content="Reinforcement learning for a Unitree Go2 and a hydraulic excavator, and next an RL-trained game enemy.">
-	<link rel="stylesheet" href="styles.css?v=20261208o">
+	<link rel="stylesheet" href="styles.css?v=20261208p">
 	<link rel="icon" href="data:,">
 </head>
 <body>
@@ -86,6 +86,32 @@
 	</section>
 
 
+	<!-- Reward lab: interactive illustration of reward shaping (rewardlab.js); hidden in ?slides -->
+	<section class="section" id="reward-lab">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow">Try it · Reward shaping</span>
+					<h2 class="section-title">Change the reward, change the behaviour</h2>
+					<p class="lead">A small grid world in the spirit of the Go2 obstacle-avoiding task. Move the sliders: the robot takes the route that earns the most reward under your settings. A missing penalty, or a goal that pays too little, gives behaviour nobody wanted. That is the same problem as balancing a game rule.</p>
+				</div>
+			</div>
+			<div class="rl-lab" data-reveal>
+				<div class="rl-view"><canvas aria-label="Grid world: a robot travels from the start square to the goal ring around obstacles"></canvas>
+					<div class="rl-stats"></div>
+					<p class="rl-msg"></p>
+					<p class="rl-note">Illustration: the route is found by search over this reward, not by a trained policy.</p></div>
+				<div class="rl-side">
+					<div class="rl-presets"><button type="button" data-preset="nocrash">No collision penalty</button><button type="button" data-preset="balanced">Balanced</button><button type="button" data-preset="cautious">Over-cautious</button><button type="button" data-preset="notworth">Goal not worth it</button></div>
+					<label>Goal reward <input type="range" name="goal" min="0" max="120" step="1"><output></output></label>
+					<label>Cost per step <input type="range" name="step" min="0.1" max="2" step="0.1"><output></output></label>
+					<label>Collision penalty <input type="range" name="crash" min="0" max="30" step="1"><output></output></label>
+					<label>Near-miss penalty <input type="range" name="nearw" min="0" max="8" step="0.5"><output></output></label>
+				</div>
+			</div>
+		</div>
+	</section>
+
 	<section class="section next-page">
 		<div class="wrap"><a class="next-link" href="narrative.html"><span class="eyebrow">Next</span><span>04 · Narrative →</span></a></div>
 	</section>
@@ -96,6 +122,7 @@
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer"><img alt=""></div>
-<script src="main.js?v=20261208o"></script>
+<script src="main.js?v=20261208p"></script>
+<script src="rewardlab.js?v=20261208p"></script>
 </body>
 </html>
