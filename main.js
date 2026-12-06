@@ -54,3 +54,24 @@
 		if (w.scrollHeight > w.parentElement.clientHeight - 60) w.parentElement.classList.add("over");
 	}));
 })();
+
+// Fit mode (desktop): each .slide module is scaled to fill exactly one screen under the header,
+// and scrolling snaps one whole module at a time. Small screens keep the normal flowing page.
+(() => {
+	if (document.body.classList.contains("slides")) return;
+	const hdr = document.querySelector(".header");
+	const apply = () => {
+		const w = document.documentElement.clientWidth, on = w >= 1000 && innerHeight >= 560 && document.querySelector(".slide");
+		document.body.classList.toggle("fit", !!on);
+		document.documentElement.classList.toggle("fit-html", !!on);
+		if (!on) return;
+		const h = hdr ? hdr.offsetHeight : 0, avail = innerHeight - h;
+		const z = Math.min(w / 1600, avail / 900);
+		const s = document.body.style;
+		s.setProperty("--fit-zoom", z);
+		s.setProperty("--fit-w", (w / z) + "px");
+		s.setProperty("--fit-h", (avail / z) + "px");
+		document.documentElement.style.setProperty("--hdr", h + "px");
+	};
+	apply(); addEventListener("resize", apply);
+})();
