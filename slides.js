@@ -143,8 +143,35 @@
 		const chips = $$(".chip", w);
 		chips.forEach((c, i) => c.style.setProperty("--d", (i * .12) + "s"));
 		const run = () => { w.classList.remove("in"); void w.offsetWidth; w.classList.add("in"); };
-		new IntersectionObserver(es => { if (es[0].isIntersecting) run(); }, { threshold: .5 }).observe(w);
-		w.addEventListener("click", run);
+		// burn-after-reading: each keyword in the text catches fire in turn and is left glowing (commerce teal,
+		// trading-in-people ember red); its chip below lights with it. Text stays readable the whole time.
+		const para = [...ideaCard.querySelectorAll("p")].find(x => /ordinary commerce/i.test(x.textContent));
+		const KW = [...L.map(t => [t, "c"]), ...R.map(t => [t, "p"])];
+		const kws = [];
+		if (para) KW.forEach(([t, side]) => {
+			const walker = document.createTreeWalker(para, NodeFilter.SHOW_TEXT);
+			for (let n; (n = walker.nextNode());) {
+				const i = n.textContent.toLowerCase().indexOf(t.toLowerCase()); if (i < 0) continue;
+				const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + t.length);
+				const sp = document.createElement("span"); sp.className = "kw " + side; r.surroundContents(sp);
+				kws.push([sp, chips.find(c => c.textContent === t)]); break;
+			}
+		});
+		let burnT = [];
+		const spark = el => { for (let k = 0; k < 7; k++) { const s = document.createElement("i"); s.className = "kw-spark";
+			s.style.left = (10 + Math.random() * 80) + "%"; s.style.setProperty("--sx", (Math.random() * 30 - 15) + "px"); s.style.animationDelay = (Math.random() * .35) + "s";
+			el.appendChild(s); setTimeout(() => s.remove(), 1400); } };
+		const burn = () => {
+			burnT.forEach(clearTimeout); burnT = [];
+			kws.forEach(([k, c]) => { k.classList.remove("burn", "lit"); c?.classList.remove("ignite", "lit"); });
+			kws.forEach(([k, c], i) => burnT.push(setTimeout(() => {
+				k.classList.add("burn"); c?.classList.add("ignite"); if (!calm) spark(k);
+				burnT.push(setTimeout(() => { k.classList.add("lit"); c?.classList.remove("ignite"); c?.classList.add("lit"); }, 1000));
+			}, 700 + i * 420)));
+		};
+		new IntersectionObserver(es => { if (es[0].isIntersecting) { run(); burn(); } }, { threshold: .5 }).observe(w);
+		w.addEventListener("click", () => { run(); burn(); });
+		para?.addEventListener("click", burn);
 	}
 
 	// ---- chains (item provenance, story data): the line being "passed on" lights up, one after another

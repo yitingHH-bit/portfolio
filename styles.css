@@ -911,3 +911,18 @@ ol.rounds li.sp-gift .mv.win { animation: sp-gift 1.4s ease-in-out infinite; }
 
 
 .proj-tag.inhead { position: static; flex: none; align-self: end; }
+
+/* Second Skin idea: keywords burn-after-reading, then stay highlighted */
+.kw { position: relative; display: inline-block; transition: color .6s, text-shadow .6s; }
+.kw.burn { color: transparent; background: linear-gradient(90deg, #fff6d2 0%, #ffc256 22%, #ff6a2b 40%, #b8321c 55%, #e8e2d8 62%, #e8e2d8 100%) 100% 0 / 260% 100% no-repeat; -webkit-background-clip: text; background-clip: text; animation: kw-sweep 1s ease-in-out forwards; filter: drop-shadow(0 0 6px rgba(255,140,60,.75)); }
+@keyframes kw-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.kw.lit { background: none; animation: none; filter: none; font-weight: 700; }
+.kw.c.lit { color: #7fe0d8; text-shadow: 0 0 10px rgba(63,183,176,.45); }
+.kw.p.lit { color: #ff8a66; animation: kw-smolder 2.2s ease-in-out infinite; }
+@keyframes kw-smolder { 0%,100% { text-shadow: 0 0 6px rgba(224,86,63,.55); } 50% { text-shadow: 0 0 14px rgba(255,120,60,.9), 0 0 2px #ffcf8a; } }
+.kw-spark { position: absolute; bottom: 40%; width: 3px; height: 3px; border-radius: 50%; background: #ffcf6b; box-shadow: 0 0 6px #ff8a3c; pointer-events: none; animation: kw-spark 1s ease-out both; }
+@keyframes kw-spark { 0% { opacity: 1; transform: translate(0,0) scale(1); } 100% { opacity: 0; transform: translate(var(--sx), -34px) scale(.3); } }
+.sort .chip { transition: box-shadow .5s, border-color .5s, color .5s; }
+.sort .chip.ignite { box-shadow: 0 0 0 1px #ffb347, 0 0 16px rgba(255,140,60,.8); border-color: #ffb347; color: #fff3d6; }
+.sort .sort-col:not(.r) .chip.lit { border-color: #3fb7b0; box-shadow: 0 0 10px rgba(63,183,176,.35); color: #e6fffb; }
+.sort .sort-col.r .chip.lit { border-color: #ff7b5c; box-shadow: 0 0 12px rgba(224,86,63,.5); color: #fff0ea; }
