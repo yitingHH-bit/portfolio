@@ -779,3 +779,4 @@ body.slides #reward-lab { display: none; }
 .rl-msg.bad { color: #ffb3a4; }
 .rl-note { margin: 0; font: 600 11.5px var(--mono); color: var(--muted); }
 @media (max-width: 900px) { .rl-lab { grid-template-columns: 1fr; } }
+.proj-tag.cover { position: static; display: block; width: max-content; max-width: 100%; margin-top: 30px; text-align: left; }

@@ -136,6 +136,8 @@ document.querySelectorAll(".chan").forEach(chan => {
 		const el = document.createElement("div");
 		el.className = "proj-tag";
 		el.innerHTML = `<div><span>Project:</span>${t[0]}</div><div><span>My role:</span>${t[1]}</div>`;
+		// cover slides: the tag sits in the empty space under the intro text and buttons, in the normal flow
+		if (wrap.matches(".ss-hero, .hero-game-inner")) { el.classList.add("cover"); wrap.appendChild(el); return; }
 		wrap.classList.add("has-proj-tag"); wrap.appendChild(el);
 		const anchor = wrap.querySelector(".eyebrow, .status") || wrap.firstElementChild;
 		tags.push([el, wrap, anchor]);
