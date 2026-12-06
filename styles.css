@@ -160,6 +160,8 @@ ul.ticks li::before { content: ""; position: absolute; left: 2px; top: 10px; wid
 /* research cards */
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 @media (max-width: 980px) { .grid3 { grid-template-columns: 1fr; } }
+.grid3.grid2x2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 980px) { .grid3.grid2x2 { grid-template-columns: 1fr; } }
 .rcard { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
 .rcard .thumb { aspect-ratio: 16/9; background: #000 center/cover no-repeat; position: relative; display: block; }
 .rcard .thumb .play { position: absolute; inset: 0; display: grid; place-items: center; }
@@ -631,3 +633,4 @@ ol.rounds .r-v { font-size: 15px; }
 .board-head ul.intent b { color: var(--teal); font-weight: 600; }
 .board.rules .dia svg { display: block; width: 100%; max-height: 380px; }
 .shrine-wide img { display: block; width: 100%; aspect-ratio: 1920 / 756; object-fit: cover; }
+:is(body.slides, body.fit) .grid3.grid2x2 { grid-template-columns: repeat(4, 1fr); }
