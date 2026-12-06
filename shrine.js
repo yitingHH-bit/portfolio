@@ -1,6 +1,6 @@
 // Small Shrine: the "Mechanic" diagram becomes the real puzzle, with the same rules as the game
 // (TempleTrialController.cs): level = clamp(base + sum of awake steles' pulls, 0, 2). The eight trial cages never
-// open: the steles must be touched in one order (the witnesses' testimony in the book); a wrong stele, or more than
+// open: the steles must be touched in one order (the order the verses of the book, Song of the Dead, tell it); a wrong stele, or more than
 // two awake, makes the floor shiver and everything returns to the start. The full order leaves the cages at the
 // carved heights and the reward cage - the only cage that ever opens - comes down.
 // Hover a stele to see the four cages it pulls. "Replay the order" plays the 7 touches and lights the step table.
