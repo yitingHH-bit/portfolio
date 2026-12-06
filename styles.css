@@ -407,6 +407,7 @@ svg.diagram { width: 100%; height: auto; display: block; }
 .pnl.media { padding: 0; overflow: hidden; }
 .pnl.media .tag { z-index: 1; }
 .pnl.media .placeholder { height: 100%; min-height: 260px; border: 0; border-radius: 0; }
+.pnl.media video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
 .pnl .ticks li { font-size: 17px; margin-bottom: 8px; }
 /* picture panels with numbered caption bar */
 .pnl.pic { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
@@ -444,7 +445,8 @@ ul.rule-list li.ok { color: #cfeeea; } ul.rule-list li.bad { color: #f1c9c4; }
 .legend { margin: 12px 0 0 !important; font-size: 15px; color: var(--muted); }
 .legend .mv { margin: 0 4px; }
 /* board grids per slide */
-.board.gravity { grid-template-rows: 300px auto; }
+.board.gravity { grid-template-rows: 400px auto; }
+.board.gravity .media video { object-fit: contain; }
 .board.gravity .media { grid-column: span 2; }
 .board.shrine { grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: 300px 280px; }
 .board.shrine .hall { grid-column: span 2; }
