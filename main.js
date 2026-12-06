@@ -135,7 +135,7 @@ document.querySelectorAll(".chan").forEach(chan => {
 		if (!t || !wrap) return;
 		const el = document.createElement("div");
 		el.className = "proj-tag";
-		el.innerHTML = `<div><span>Project</span>${t[0]}</div><div><span>My role</span>${t[1]}</div>`;
+		el.innerHTML = `<div><span>Project:</span>${t[0]}</div><div><span>My role:</span>${t[1]}</div>`;
 		wrap.classList.add("has-proj-tag"); wrap.appendChild(el);
 		const anchor = wrap.querySelector(".eyebrow, .status") || wrap.firstElementChild;
 		tags.push([el, wrap, anchor]);

@@ -636,5 +636,5 @@ ol.rounds .r-v { font-size: 15px; }
 :is(body.slides, body.fit) .grid3.grid2x2 { grid-template-columns: repeat(4, 1fr); }
 /* project + role tag (top right of every project slide, for screen recordings) */
 .has-proj-tag { position: relative; }
-.proj-tag { position: absolute; right: 0; top: 0; z-index: 6; max-width: 860px; padding: 8px 16px; border: 1px solid rgba(201, 63, 50, .55); border-radius: 10px; background: rgba(10, 8, 8, .82); font-size: 17px; line-height: 1.4; color: #f1ebe6; text-align: right; pointer-events: none; }
-.proj-tag span { font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #d9584a; margin-right: 10px; }
+.proj-tag { position: absolute; right: 0; top: 0; z-index: 6; max-width: 880px; padding: 9px 18px; border-radius: 10px; background: #e9b44c; box-shadow: 0 6px 22px rgba(0, 0, 0, .45); font-size: 17px; line-height: 1.45; color: #1a1410; text-align: right; pointer-events: none; }
+.proj-tag span { font-weight: 700; margin-right: 6px; }
