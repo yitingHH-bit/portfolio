@@ -634,3 +634,7 @@ ol.rounds .r-v { font-size: 15px; }
 .board.rules .dia svg { display: block; width: 100%; max-height: 380px; }
 .shrine-wide img { display: block; width: 100%; aspect-ratio: 1920 / 756; object-fit: cover; }
 :is(body.slides, body.fit) .grid3.grid2x2 { grid-template-columns: repeat(4, 1fr); }
+/* project + role tag (top right of every project slide, for screen recordings) */
+.has-proj-tag { position: relative; }
+.proj-tag { position: absolute; right: 0; top: 0; z-index: 6; max-width: 860px; padding: 8px 16px; border: 1px solid rgba(201, 63, 50, .55); border-radius: 10px; background: rgba(10, 8, 8, .82); font-size: 17px; line-height: 1.4; color: #f1ebe6; text-align: right; pointer-events: none; }
+.proj-tag span { font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #d9584a; margin-right: 10px; }

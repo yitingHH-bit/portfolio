@@ -110,3 +110,60 @@ document.querySelectorAll(".chan").forEach(chan => {
 		thumb.href = btn.dataset.href;
 	}));
 });
+
+// Project + role tag: shown on every project slide (top right, beside the title) so screen recordings
+// always carry the project name and my role. Not shown on home, background, contact or credits.
+(() => {
+	const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "");
+	const NV = "Nomenveil: Where Truth Rots", SS = "Second Skin · prototype (Godot 4)";
+	const LEVEL = "Lead developer · level & puzzle design, Unity scripting";
+	const TAGS = {
+		nomenveil: { _: [NV, "Lead developer · concept, story, level design, programming"],
+			"level-design": [NV, LEVEL], "shrine-overview": [NV, LEVEL], shrine: [NV, LEVEL],
+			"shrine-loop": [NV, LEVEL], "shrine-rules": [NV, LEVEL],
+			"boss-mocap": [NV, "Game developer / combat designer · motion capture & animation"] },
+		secondskin: { _: [SS, "Lead developer · concept, systems & economy, programming, UI"] },
+		ml: { _: ["Go2 navigation · Excavator control · Open Duck Mini", "RL design & training · project lead on Open Duck Mini"] },
+		narrative: { _: ["Game narrative analysis · video essays", "Creator · research, writing, narration, editing"] },
+		other: { _: ["Hospital digital twin · Content Authoring Studio", "Project lead on the twin · design & programming of the studio"], credits: null },
+	}[page];
+	if (!TAGS) return;
+	const tags = [];
+	document.querySelectorAll(".slide").forEach(sl => {
+		const t = sl.id in TAGS ? TAGS[sl.id] : TAGS._;
+		const wrap = sl.querySelector(".ss-hero") || sl.querySelector(".wrap");
+		if (!t || !wrap) return;
+		const el = document.createElement("div");
+		el.className = "proj-tag";
+		el.innerHTML = `<div><span>Project</span>${t[0]}</div><div><span>My role</span>${t[1]}</div>`;
+		wrap.classList.add("has-proj-tag"); wrap.appendChild(el);
+		const anchor = wrap.querySelector(".eyebrow, .status") || wrap.firstElementChild;
+		tags.push([el, wrap, anchor]);
+	});
+	const topIn = (n, wrap) => { let y = 0; while (n && n !== wrap) { y += n.offsetTop; n = n.offsetParent; } return y; };
+	const place = () => tags.forEach(([el, wrap, a]) => {
+		// beside the title; where the head already has chips or notes on the right, sit just above them
+		const side = wrap.querySelector(".board-head > :not(:first-child):not(.proj-tag)");
+		el.style.top = (side ? topIn(side, wrap) - el.offsetHeight - 8 : Math.max(0, topIn(a, wrap) - 8)) + "px";
+		// a long title would run under the box: lift the box above the eyebrow line instead
+		const title = wrap.querySelector("h1, h2, h3");
+		if (!side && title) {
+			const r = document.createRange(); r.selectNodeContents(title);
+			const t = r.getBoundingClientRect(), b = el.getBoundingClientRect();
+			if (t.right > b.left - 12 && t.top < b.bottom && t.bottom > b.top) el.style.top = (topIn(a, wrap) - el.offsetHeight - 10) + "px";
+		}
+		// still on top of a card or column that starts at the top: move it above the whole slide content
+		const hit = () => { const b = el.getBoundingClientRect();
+			return [...wrap.querySelectorAll("p, li, h1, h2, h3, h4, img, video, .card, .pnl, .rcard")].some(n => {
+				if (el.contains(n)) return false;
+				let r = n.getBoundingClientRect();
+				if (/^(P|LI|H\d)$/.test(n.tagName)) { const g = document.createRange(); g.selectNodeContents(n); r = g.getBoundingClientRect(); }
+				return r.width && r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top; }); };
+		if (hit()) el.style.top = (-el.offsetHeight - 12) + "px";
+		// no room above (it would leave the slide): sit right under the title instead
+		const sl = wrap.closest(".slide");
+		if (sl && title && el.getBoundingClientRect().top < sl.getBoundingClientRect().top + 4)
+			el.style.top = (topIn(title, wrap) + title.offsetHeight + 6) + "px";
+	});
+	place(); addEventListener("load", place); addEventListener("resize", place);
+})();
