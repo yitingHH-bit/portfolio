@@ -644,3 +644,37 @@ ol.rounds .r-v { font-size: 15px; }
 @media (max-width: 700px) { .hero-id { flex-direction: column; align-items: flex-start; gap: 18px; } .hero-photo { width: 140px; } }
 .overview .p-stat { grid-column: span 4; }
 @media (max-width: 900px) { .overview .p-stat { grid-column: span 12; } }
+
+/* Gravity Room live board (gravity.js): lantern light, chain to goal, flip of the room. Text never rotates. */
+@property --lx { syntax: "<length>"; inherits: false; initial-value: -400px; }
+@property --ly { syntax: "<length>"; inherits: false; initial-value: -400px; }
+@property --rx { syntax: "<length>"; inherits: false; initial-value: 200px; }
+@property --ry { syntax: "<length>"; inherits: false; initial-value: 160px; }
+.board.gr-live { position: relative; }
+.gr-live .flow .node { z-index: 1; cursor: pointer; transition: border-color .5s, box-shadow .5s, transform .5s; }
+.gr-live .flow .node:focus-visible { outline: 2px solid #e9b44c; outline-offset: 3px; }
+.gr-live .flow .node.gr-on { border-color: #e9b44c; box-shadow: 0 0 0 1px rgba(233,180,76,.35), 0 8px 26px rgba(233,180,76,.16); }
+.gr-live .flow .node.gr-on small { color: #ffe08a; text-shadow: 0 0 12px rgba(255,214,120,.55); }
+.gr-live .pnl .tag { z-index: 3; }
+.gr-room { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; transition: transform 1.25s cubic-bezier(.68,-.35,.27,1.35); }
+.gr-room .gr-floor { stroke: rgba(233,180,76,.55); stroke-width: 2; stroke-dasharray: 2 5; }
+.gr-room .gr-arrow { fill: none; stroke: rgba(63,183,176,.55); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.gr-flip .gr-room { transform: rotate(180deg); }
+.gr-dark { position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+	background: radial-gradient(var(--rx) var(--ry) at var(--lx) var(--ly), rgba(255,214,140,.07) 0, rgba(5,4,3,0) 50%, rgba(5,4,3,.4) 100%);
+	transition: --lx .9s cubic-bezier(.3,.7,.2,1), --ly .9s cubic-bezier(.3,.7,.2,1), --rx .9s, --ry .9s; }
+.gr-fall .flow .node { animation: gr-drop .9s cubic-bezier(.3,1.6,.5,1) both; }
+.gr-fall .flow .node:nth-child(2) { animation-delay: .06s; } .gr-fall .flow .node:nth-child(3) { animation-delay: .12s; } .gr-fall .flow .node:nth-child(4) { animation-delay: .18s; }
+.gr-fall.gr-flip .flow .node { animation-name: gr-rise; }
+@keyframes gr-drop { 0% { transform: translateY(-14px); } 100% { transform: none; } }
+@keyframes gr-rise { 0% { transform: translateY(14px); } 100% { transform: none; } }
+.gr-live ul.ticks li { transition: color .5s; color: #9c9387; }
+.gr-live ul.ticks li b { transition: color .5s; color: #cfc7b9; }
+.gr-live ul.ticks li.gr-on { color: #ece6da; }
+.gr-live ul.ticks li.gr-on b { color: #fff; }
+.gr-live ul.ticks li.gr-on::before { border-color: #e9b44c; background: #e9b44c; }
+.gr-chain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; overflow: visible; }
+.gr-chain .gr-link-a { stroke: #6f5a3c; stroke-width: 5; stroke-dasharray: 9 4; stroke-linecap: round; }
+.gr-chain .gr-link-b { stroke: #e9b44c; stroke-width: 1.6; stroke-dasharray: 9 4; stroke-dashoffset: 6.5; opacity: .85; }
+.gr-chain .gr-hook { fill: #e9b44c; }
+@media (max-width: 900px) { .gr-chain { display: none; } }
