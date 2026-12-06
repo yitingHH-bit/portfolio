@@ -85,7 +85,7 @@
 	};
 
 	// the order is checked on every touch: a wrong stele (or more than two awake) is shown, the floor shivers,
-	// then every stele falls silent back to the start and the cages return
+	// then everything returns to the very first state (only Stone awake, start heights), not to the step before
 	const toggle = s => {
 		if (won || failing) return;
 		const right = SEQ[prog] === s;
@@ -97,7 +97,7 @@
 			draw();
 			failT = setTimeout(() => {
 				sw = [true, false, false, false]; prog = 0; failing = false;
-				say("Every mark falls silent. The cages return. Start again.");
+				say("Everything returns to how it began: only Stone awake, every cage at its first height. Start again.");
 				markRound(-1); draw();
 			}, 1300);
 			return;
