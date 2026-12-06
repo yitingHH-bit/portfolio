@@ -801,3 +801,20 @@ body.slides #reward-lab { display: none; }
 .rs-target::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(ellipse at center, rgba(194,57,44,0) 35%, rgba(194,57,44,.55) 100%); opacity: calc(var(--mad, 0) * .9); }
 .rs-target.rs-hot video { animation: rs-shake .14s linear infinite; }
 @keyframes rs-shake { 0% { transform: translate(calc(var(--amp) * 3px), calc(var(--amp) * -2px)); } 50% { transform: translate(calc(var(--amp) * -3px), calc(var(--amp) * 2px)); } 100% { transform: translate(calc(var(--amp) * 2px), calc(var(--amp) * 1px)); } }
+
+/* Basic interactions (interact.js) */
+:is(.card, .rcard, .panel, .tile, .pnl, .loop .step, .flow .node, .next-link, .rl-lab) { transition: border-color .35s, box-shadow .35s, transform .35s; }
+.spot { background-image: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(233,180,76,.10), rgba(233,180,76,0) 65%); border-color: rgba(233,180,76,.45) !important; }
+.rcard.spot, .card.spot, .tile.spot { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+.rcard .play { transition: transform .35s; }
+.rcard.spot .play { transform: scale(1.12); }
+ul.playlist li.hb { position: relative; }
+ul.playlist li.hb::before { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: linear-gradient(90deg, #c2392c, #e9b44c); transition: width 1.2s cubic-bezier(.3,.7,.2,1); }
+ul.playlist.hb-in li.hb::before { width: var(--w); }
+ul.playlist li.hb:hover b { color: #f2d27a; }
+.timeline.tl-live li { opacity: 0; transform: translateX(-16px); transition: opacity .6s var(--d, 0s), transform .6s var(--d, 0s), background .3s; }
+.timeline.tl-live.tl-in li { opacity: 1; transform: none; }
+.timeline li:hover { background: linear-gradient(90deg, rgba(233,180,76,.07), transparent 70%); }
+.timeline li:hover .when { color: #f2d27a; }
+.loop .step.lp-on { border-color: var(--teal); background-color: rgba(63,183,176,.1); transform: translateY(-3px); }
+.loop .step.lp-on b { color: var(--teal); }
