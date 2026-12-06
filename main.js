@@ -99,6 +99,19 @@
 		document.documentElement.style.setProperty("--hdr", h + "px");
 	};
 	apply(); addEventListener("resize", apply);
+	// scroll snapping can land the first view on the wrong module (e.g. the "Next" bar at the bottom) while the page
+	// is still laying out: open at the top, or at the #hash module, until the visitor scrolls by themselves
+	if (!document.body.classList.contains("fit")) return;
+	if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+	let userMoved = false;
+	["wheel", "touchstart", "keydown", "mousedown"].forEach(e => addEventListener(e, () => { userMoved = true; }, { once: true, passive: true }));
+	const home = () => {
+		if (userMoved) return;
+		const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+		if (t) t.scrollIntoView({ block: "start" }); else scrollTo(0, 0);
+	};
+	home(); requestAnimationFrame(home);
+	addEventListener("load", () => { home(); setTimeout(home, 300); });
 })();
 
 // Channel picture: Bilibili / YouTube tabs swap the screenshot and where it links to
