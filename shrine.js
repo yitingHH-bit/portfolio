@@ -1,0 +1,138 @@
+// Small Shrine: the "Mechanic" diagram becomes the real puzzle, with the same rules as the game
+// (TempleTrialController.cs): level = clamp(base + sum of awake steles' pulls, 0, 2); a cage opens only on the
+// floor and stays open; all eight open at the carved heights wins; more than two awake steles = the floor shivers.
+// Hover a stele to see the four cages it pulls. "Replay my solution" plays the 7 rounds and lights the round table.
+(() => {
+	if (new URLSearchParams(location.search).has("slides")) return;
+	const sec = document.getElementById("shrine-rules");
+	const svg = sec?.querySelector("svg.diagram");
+	const pnl = svg?.closest(".pnl");
+	if (!svg || !pnl) return;
+	const rounds = [...sec.querySelectorAll("ol.rounds li:not(.keys)")];
+
+	const N = ["Stone", "Child", "Serpent", "Sword"], L = "ABCDEFGH";
+	const BASE = [0, 2, 1, 1, 2, 0, 1, 1], TARGET = [1, 2, 0, 1, 1, 0, 2, 1];
+	const PULL = [[1, 1, 0, 0], [0, -1, -1, 0], [0, 0, 1, -1], [-1, 0, 0, 1], [-1, -1, 0, 0], [0, 1, 1, 0], [0, 0, -1, 1], [1, 0, 0, -1]];
+	const SOL = [[[1], [4]], [[0, 1], [0, 5]], [[1, 2], [1]], [[1], [6]], [[2, 3], [2, 7]], [[0, 3], [3]], [[3], []]];
+	const X = c => 130 + c * 134, TOP = l => 346 - l * 100, SX = s => 255 + s * 240;
+
+	let sw, op, won, hov = -1, timer = null, touched = false;
+	const lv = c => Math.max(0, Math.min(2, BASE[c] + sw.reduce((a, on, s) => a + (on ? PULL[c][s] : 0), 0)));
+
+	// ---- build
+	let h = `<g class="sp-floorg"><line x1="60" y1="420" x2="1160" y2="420" class="sp-floor"/></g>
+<text x="20" y="414" class="dg-lv">0</text><line x1="60" y1="320" x2="1160" y2="320" stroke="rgba(233,228,216,0.12)" stroke-dasharray="4 6"/>
+<text x="20" y="314" class="dg-lv">1</text><line x1="60" y1="220" x2="1160" y2="220" stroke="rgba(233,228,216,0.12)" stroke-dasharray="4 6"/>
+<text x="20" y="214" class="dg-lv">2</text><text x="64" y="444" class="dg-note">FLOOR · level 0 · only here can a cage be opened</text><g class="sp-links"></g>`;
+	for (let c = 0; c < 8; c++) {
+		const x = X(c);
+		h += `<rect class="sp-ghost" id="spg${c}" x="${x - 28}" y="${TOP(TARGET[c]) - 4}" width="56" height="82" rx="12"/>
+<g class="sp-cage" id="spc${c}" tabindex="0" role="button" aria-label="Cage ${L[c]}">
+<line x1="${x}" y1="-600" x2="${x}" y2="0" class="sp-chain"/>
+<rect class="sp-hit" x="${x - 40}" y="-40" width="80" height="120"/>
+<rect class="sp-body" x="${x - 24}" y="0" width="48" height="74" rx="10"/>
+<line x1="${x - 12}" y1="4" x2="${x - 12}" y2="70" class="sp-bar"/><line x1="${x}" y1="4" x2="${x}" y2="70" class="sp-bar"/><line x1="${x + 12}" y1="4" x2="${x + 12}" y2="70" class="sp-bar"/>
+<rect class="sp-door" x="${x - 24}" y="0" width="24" height="74" rx="6" style="transform-origin:${x - 24}px 37px"/>
+<text x="${x}" y="-10" class="dg-name">${L[c]}</text>
+<text x="${x + 44}" y="44" class="sp-arrow" id="spa${c}"></text></g>`;
+	}
+	N.forEach((n, s) => {
+		h += `<g class="sp-stele" id="sps${s}" tabindex="0" role="button" aria-label="${n} stele"><rect x="${SX(s) - 52}" y="482" width="104" height="44" rx="6"/><text x="${SX(s)}" y="511">${n}</text></g>`;
+	});
+	h += `<text x="1160" y="552" class="dg-note sp-msg" text-anchor="end"></text>`;
+	svg.innerHTML = svg.querySelector("defs").outerHTML + h;
+	svg.setAttribute("aria-label", "Playable cage trial: wake steles to raise or lower cages, open the cages that reach the floor.");
+	pnl.classList.add("sp-live");
+
+	const bar = document.createElement("div");
+	bar.className = "sp-bar-ctl";
+	bar.innerHTML = '<button type="button" data-a="ghost">Show wall carving</button><button type="button" data-a="play">▶ Replay my solution</button><button type="button" data-a="reset">Reset</button>';
+	pnl.appendChild(bar);
+	const msgEl = svg.querySelector(".sp-msg"), links = svg.querySelector(".sp-links"), floorG = svg.querySelector(".sp-floorg");
+	const say = t => { msgEl.textContent = t; };
+
+	// ---- draw
+	const draw = () => {
+		for (let c = 0; c < 8; c++) {
+			const g = svg.querySelector("#spc" + c);
+			const k = hov >= 0 ? PULL[c][hov] : 0;
+			g.style.transform = `translateY(${TOP(lv(c))}px)`;
+			g.classList.toggle("open", op[c]);
+			g.classList.toggle("floor", lv(c) === 0 && !op[c]);
+			g.classList.toggle("dim", hov >= 0 && !k);
+			const a = svg.querySelector("#spa" + c);
+			a.textContent = k > 0 ? "↑" : k < 0 ? "↓" : "";
+			a.setAttribute("class", "sp-arrow " + (k > 0 ? "up" : "down"));
+		}
+		N.forEach((_, s) => svg.querySelector("#sps" + s).classList.toggle("on", sw[s]));
+		svg.querySelectorAll(".sp-stele").forEach((e, s) => e.classList.toggle("hov", s === hov));
+		links.innerHTML = hov < 0 ? "" : PULL.map((p, c) => p[hov] ? `<path d="M${SX(hov)} 482 C ${SX(hov)} 450, ${X(c)} ${TOP(lv(c)) + 110}, ${X(c)} ${TOP(lv(c)) + 78}" class="${p[hov] > 0 ? "up" : "down"}"/>` : "").join("");
+		const awake = sw.filter(Boolean).length;
+		floorG.classList.toggle("shiver", awake > 2);
+		pnl.classList.toggle("sp-won", won);
+	};
+
+	const toggle = s => {
+		sw[s] = !sw[s];
+		const awake = sw.filter(Boolean).length;
+		say(awake > 2 ? "Too many marks awaken: the floor shivers beneath you." : `${N[s]} ${sw[s] ? "awakens" : "falls silent"}.`);
+		check(); draw();
+	};
+	const open = c => {
+		if (won) return;
+		if (op[c]) { say(`Cage ${L[c]} is already open. No freed lock asks twice.`); return; }
+		if (lv(c) !== 0) { say(`Cage ${L[c]} hangs at level ${lv(c)}. Only a cage on the floor can be opened.`); return; }
+		op[c] = true; say(`Cage ${L[c]} opens. It stays open.`); check(); draw();
+	};
+	const check = () => {
+		if (!won && op.every(Boolean) && TARGET.every((t, c) => lv(c) === t)) { won = true; say("Eight voices fall silent. Something descends from above."); }
+	};
+	const markRound = i => rounds.forEach((r, k) => { r.classList.toggle("sp-now", k === i); r.classList.toggle("sp-done", i >= 0 && k < i); });
+	const reset = () => { sw = [true, false, false, false]; op = Array(8).fill(false); won = false; hov = -1; markRound(-1); draw(); };
+	const stop = () => { clearTimeout(timer); timer = null; bar.querySelector('[data-a="play"]').textContent = "▶ Replay my solution"; };
+
+	const play = () => {
+		stop(); reset();
+		const q = [];
+		SOL.forEach(([touch, opens], i) => {
+			q.push(() => { markRound(i); hov = -1; draw(); say(`Round ${i + 1}`); });
+			touch.forEach(s => { q.push(() => { hov = s; draw(); }); q.push(() => { toggle(s); }); });
+			opens.forEach(c => q.push(() => { hov = -1; open(c); }));
+		});
+		q.push(() => { hov = -1; draw(); });
+		bar.querySelector('[data-a="play"]').textContent = "■ Stop";
+		const step = () => { if (!q.length) { timer = null; bar.querySelector('[data-a="play"]').textContent = "▶ Replay my solution"; return; } q.shift()(); timer = setTimeout(step, 1000); };
+		timer = setTimeout(step, 300);
+	};
+
+	// ---- input
+	const act = fn => e => { if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return; e.preventDefault(); touched = true; stop(); markRound(-1); fn(); };
+	N.forEach((_, s) => {
+		const g = svg.querySelector("#sps" + s);
+		g.addEventListener("click", act(() => toggle(s)));
+		g.addEventListener("keydown", act(() => toggle(s)));
+		g.addEventListener("mouseenter", () => { if (!timer) { hov = s; draw(); } });
+		g.addEventListener("mouseleave", () => { if (!timer) { hov = -1; draw(); } });
+		g.addEventListener("focus", () => { if (!timer) { hov = s; draw(); } });
+		g.addEventListener("blur", () => { if (!timer) { hov = -1; draw(); } });
+	});
+	for (let c = 0; c < 8; c++) {
+		const g = svg.querySelector("#spc" + c);
+		g.addEventListener("click", act(() => open(c)));
+		g.addEventListener("keydown", act(() => open(c)));
+	}
+	bar.addEventListener("click", e => {
+		const a = e.target.closest("button")?.dataset.a; if (!a) return;
+		touched = true;
+		if (a === "ghost") { pnl.classList.toggle("sp-ghosts"); e.target.textContent = pnl.classList.contains("sp-ghosts") ? "Hide wall carving" : "Show wall carving"; }
+		if (a === "play") { if (timer) stop(); else play(); }
+		if (a === "reset") { stop(); reset(); say("Reset. Only Stone is awake, as at the start."); }
+	});
+
+	reset();
+	say("Hover a stele to see its four cages. Click to wake it. Click a cage on the floor to open it.");
+	// the solution replays by itself the first time the puzzle comes on screen (good for screen recording)
+	new IntersectionObserver((es, io) => {
+		if (es[0].isIntersecting && !touched && !matchMedia("(prefers-reduced-motion: reduce)").matches) { io.disconnect(); setTimeout(() => { if (!touched) play(); }, 900); }
+	}, { threshold: 0.5 }).observe(pnl);
+})();

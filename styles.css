@@ -688,3 +688,43 @@ ol.rounds .r-v { font-size: 15px; }
 .cage-labels .cl.down { border-color: #e0563f; color: #ff9a86; }
 .cage-labels .cl.floor { border-color: #e9b44c; color: #f2d27a; }
 .rule-list .up { color: #3fb7b0; font-weight: 700; } .rule-list .down { color: #e0563f; font-weight: 700; }
+
+/* Small Shrine playable diagram (shrine.js) */
+.sp-live { position: relative; }
+.sp-live svg.diagram { overflow: hidden; }
+.sp-floor { stroke: rgba(233,228,216,.35); stroke-width: 2; }
+.sp-floorg.shiver { animation: sp-shiver .12s linear infinite; }
+.sp-floorg.shiver .sp-floor { stroke: #e0563f; }
+@keyframes sp-shiver { 0%,100% { transform: translate(0,0); } 25% { transform: translate(-2px,1px); } 75% { transform: translate(2px,-1px); } }
+.sp-cage { cursor: pointer; transition: transform .8s cubic-bezier(.45,1.45,.5,1), opacity .35s; outline: none; }
+.sp-cage.dim { opacity: .3; }
+.sp-hit { fill: transparent; }
+.sp-chain { stroke: #6b645b; stroke-width: 2; stroke-dasharray: 3 3; }
+.sp-body { fill: #1b1817; stroke: #cfc8bc; stroke-width: 2; transition: stroke .4s, fill .4s; }
+.sp-bar { stroke: #cfc8bc; stroke-width: 1.5; }
+.sp-door { fill: #1b1817; stroke: #cfc8bc; stroke-width: 1.5; transition: transform .7s cubic-bezier(.3,1.4,.5,1), opacity .7s; }
+.sp-cage.floor .sp-body { stroke: #f2d27a; }
+.sp-cage.floor:hover .sp-body, .sp-cage.floor:focus-visible .sp-body { fill: rgba(242,210,122,.15); }
+.sp-cage.open .sp-body { stroke: #3fb7b0; fill: rgba(63,183,176,.14); }
+.sp-cage.open .sp-door { transform: scaleX(-.35); opacity: .55; stroke: #3fb7b0; }
+.sp-cage:focus-visible .sp-body { stroke-width: 3.5; }
+.sp-arrow { font: 700 30px var(--mono); }
+.sp-arrow.up { fill: #3fb7b0; } .sp-arrow.down { fill: #e0563f; }
+.sp-links path { fill: none; stroke-width: 2; opacity: .75; }
+.sp-links path.up { stroke: #3fb7b0; } .sp-links path.down { stroke: #e0563f; }
+.sp-ghost { fill: none; stroke: #e9b44c; stroke-width: 2; stroke-dasharray: 6 5; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.sp-ghosts .sp-ghost { opacity: .85; }
+.sp-stele { cursor: pointer; outline: none; }
+.sp-stele rect { fill: #1b1817; stroke: var(--line-strong); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
+.sp-stele text { fill: var(--muted); font: 600 19px var(--mono); text-anchor: middle; transition: fill .4s; }
+.sp-stele.hov rect, .sp-stele:focus-visible rect { stroke: #cfc8bc; }
+.sp-stele.on rect { fill: rgba(233,180,76,.2); stroke: #e9b44c; }
+.sp-stele.on text { fill: #ffe08a; }
+.sp-msg { fill: #f2d27a; }
+.sp-won .sp-body { stroke: #3fb7b0; fill: rgba(63,183,176,.3); }
+.sp-bar-ctl { position: absolute; top: 12px; right: 16px; display: flex; gap: 8px; }
+.sp-bar-ctl button { font: 700 12.5px var(--mono); letter-spacing: .04em; color: #e8e2d8; background: #1b1817; border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.sp-bar-ctl button:hover { border-color: #e9b44c; color: #ffe08a; }
+ol.rounds li { transition: border-color .4s, background .4s, opacity .4s; }
+ol.rounds li.sp-now { border-color: #e9b44c; background: rgba(233,180,76,.12); }
+ol.rounds li.sp-done { opacity: .55; }
