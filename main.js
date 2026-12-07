@@ -135,7 +135,7 @@ document.querySelectorAll(".chan").forEach(chan => {
 			"level-design": [NV, LEVEL], "shrine-overview": [NV, LEVEL], shrine: [NV, LEVEL],
 			"shrine-loop": [NV, LEVEL], "shrine-rules": [NV, LEVEL],
 			"boss-mocap": [NV, "Game developer / combat designer · motion capture & animation"] },
-		secondskin: { _: [SS, "Lead developer · concept, systems & economy, programming, UI"] },
+		secondskin: { _: [SS, "Lead developer · concept, systems & economy, programming, UI"], shelved: null },
 		ml: { _: ["Go2 navigation · Excavator control · Open Duck Mini", "RL design & training · project lead on Open Duck Mini"] },
 		narrative: { _: ["Game narrative analysis · video essays", "Creator · research, writing, narration, editing"] },
 		other: { _: ["Hospital digital twin · Radar traffic UI · Content Authoring Studio", "Project lead on the twin · lead programmer on the radar UI · design & programming of the studio"], credits: null },
