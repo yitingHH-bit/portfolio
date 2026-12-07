@@ -217,4 +217,18 @@
 		b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`; });
 		b.addEventListener("pointerleave", () => { b.style.transform = ""; });
 	});
+	// ---- Nomenveil dungeon area: each reading-order step lights its rooms, doors, routes and markers on the map
+	const dgn = $(".dgn");
+	if (dgn) {
+		const steps = $$(".dg-steps li", dgn), parts = $$(".dg-map [data-s]", dgn);
+		const show = i => {
+			steps.forEach((li, k) => li.classList.toggle("on", k === i));
+			parts.forEach(p => p.classList.toggle("on", p.dataset.s.split(" ").includes(String(i + 1))));
+		};
+		const c = cycle(dgn, steps.length, show, 2600);
+		steps.forEach((li, k) => li.addEventListener("click", () => (c ? c.set(k) : show(k))));
+		const wrap = $(".dg-wrap", dgn);
+		wrap.addEventListener("click", () => wrap.classList.toggle("big"));
+		addEventListener("keydown", e => { if (e.key === "Escape") wrap.classList.remove("big"); });
+	}
 })();
