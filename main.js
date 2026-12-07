@@ -128,8 +128,8 @@ document.querySelectorAll(".chan").forEach(chan => {
 // always carry the project name and my role. Not shown on home, background, contact or credits.
 (() => {
 	const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "");
-	const NV = "Nomenveil: Where Truth Rots", SS = "Second Skin · prototype (Godot 4)";
-	const LEVEL = "Lead developer · level & puzzle design, Unity scripting";
+	const NV = "Nomenveil: Where Truth Rots", SS = "Second Skin · prototype";
+	const LEVEL = "Lead developer · level & puzzle design";
 	const TAGS = {
 		nomenveil: { _: [NV, "Lead developer · concept, story, level design, programming"],
 			"level-design": [NV, LEVEL], "shrine-overview": [NV, LEVEL], shrine: [NV, LEVEL],
